@@ -1,0 +1,677 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quadro da Taverna — Bardos & Bruxos</title>
+  <meta name="description" content="Procurados, encomendas e rumores afixados no quadro de avisos da Taverna do Cervo Negro em Elenwel.">
+  <meta name="theme-color" content="#2a1208">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Quadro da Taverna — Bardos & Bruxos">
+  <meta property="og:description" content="Procurados, encomendas e rumores afixados no quadro de avisos da Taverna do Cervo Negro em Elenwel.">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Cinzel+Decorative:wght@400;700&family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Caveat:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    /* ════════════════════════════════════════════════
+       QUADRO DA TAVERNA — estilos exclusivos
+       ════════════════════════════════════════════════ */
+
+    /* Fundo de cortiça/madeira escura */
+    .tavern-outer {
+      background:
+        radial-gradient(ellipse 500px 400px at 15% 35%, rgba(140,90,20,.14) 0%, transparent 70%),
+        radial-gradient(ellipse 400px 300px at 85% 70%, rgba(100,55,8,.12) 0%, transparent 60%),
+        linear-gradient(165deg, #5c3a10 0%, #3e2208 45%, #2c1806 100%);
+      min-height: 60vh;
+      padding: 2rem 1.2rem 5rem;
+    }
+
+    /* ─── Cabeçalho do quadro ─── */
+    .board-title {
+      text-align: center;
+      padding: 1.5rem 1rem 0.8rem;
+      margin-bottom: 0.6rem;
+      position: relative;
+    }
+    .board-title h1 {
+      font-family: var(--font-title);
+      font-size: clamp(1.6rem, 4vw, 2.6rem);
+      color: var(--parch);
+      text-shadow: 2px 2px 10px rgba(0,0,0,.75), 0 0 40px rgba(200,155,30,.25);
+      letter-spacing: .06em;
+      line-height: 1.2;
+    }
+    .board-sub {
+      font-family: var(--font-head);
+      font-size: .78rem;
+      letter-spacing: .2em;
+      color: var(--parch-dark);
+      opacity: .75;
+      margin-top: .35rem;
+    }
+    .board-title::before,
+    .board-title::after {
+      content: '';
+      position: absolute;
+      top: 55%;
+      width: 22%;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(200,155,50,.35), transparent);
+    }
+    .board-title::before { left: 2%; }
+    .board-title::after  { right: 2%; }
+
+    /* ─── Nota do taberneiro ─── */
+    .keeper-note {
+      max-width: 440px;
+      margin: 0 auto 2.8rem;
+      background: #e6d790;
+      padding: .7rem 1.3rem;
+      border-left: 3px solid var(--red);
+      transform: rotate(-.5deg);
+      font-family: 'Caveat', cursive;
+      font-size: 1.08rem;
+      color: #3a1e08;
+      box-shadow: 2px 3px 10px rgba(0,0,0,.45);
+      position: relative;
+    }
+    .keeper-note::before {
+      content: '';
+      position: absolute;
+      top: -8px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 40% 35%, #ff9050, #882000);
+      box-shadow: 0 2px 5px rgba(0,0,0,.5);
+    }
+
+    /* ─── Grade principal ─── */
+    .board-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0;
+      max-width: 1200px;
+      margin: 0 auto;
+      align-items: start;
+    }
+    @media (max-width: 900px)  { .board-grid { grid-template-columns: 1fr 1fr; } }
+    @media (max-width: 580px)  { .board-grid { grid-template-columns: 1fr; } }
+
+    /* ─── Cluster (coluna temática) ─── */
+    .board-cluster { padding: .4rem .6rem; }
+    .cluster-label {
+      font-family: var(--font-head);
+      font-size: .68rem;
+      letter-spacing: .28em;
+      text-transform: uppercase;
+      color: rgba(245,232,192,.45);
+      text-align: center;
+      margin-bottom: 1.2rem;
+    }
+    .cluster-label::before,
+    .cluster-label::after { content: ' ── '; opacity: .5; }
+
+    /* ─── Paper base ─── */
+    .paper {
+      position: relative;
+      padding: 1.4rem 1.2rem 1.2rem;
+      margin-bottom: 2rem;
+      box-shadow: 3px 5px 16px rgba(0,0,0,.58), inset 0 0 28px rgba(160,110,10,.06);
+      transition: transform .22s ease, box-shadow .22s ease;
+      cursor: default;
+    }
+    .paper:hover {
+      transform: rotate(0deg) scale(1.05) translateY(-4px) !important;
+      box-shadow: 8px 14px 36px rgba(0,0,0,.72);
+      z-index: 20;
+    }
+
+    /* tachinha */
+    .paper::before {
+      content: '';
+      position: absolute;
+      top: -11px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 17px;
+      height: 17px;
+      border-radius: 50%;
+      z-index: 3;
+      box-shadow: 0 2px 7px rgba(0,0,0,.55), inset 0 1px 3px rgba(255,255,255,.3);
+    }
+    .pin-red::before    { background: radial-gradient(circle at 38% 33%, #ff7060, #aa1010); }
+    .pin-blue::before   { background: radial-gradient(circle at 38% 33%, #70a0ff, #1040cc); }
+    .pin-green::before  { background: radial-gradient(circle at 38% 33%, #60d070, #186828); }
+    .pin-yellow::before { background: radial-gradient(circle at 38% 33%, #ffd860, #b07808); }
+    .pin-black::before  { background: radial-gradient(circle at 38% 33%, #888, #1a1a1a); }
+    .pin-purple::before { background: radial-gradient(circle at 38% 33%, #c070ff, #601090); }
+
+    /* rotações */
+    .rot-1 { transform: rotate( 1.6deg); }
+    .rot-2 { transform: rotate(-2.7deg); }
+    .rot-3 { transform: rotate( 3.4deg); }
+    .rot-4 { transform: rotate(-1.3deg); }
+    .rot-5 { transform: rotate( 4.1deg); }
+    .rot-6 { transform: rotate(-3.9deg); }
+    .rot-7 { transform: rotate( 2.2deg); }
+    .rot-8 { transform: rotate(-5.1deg); }
+
+    /* deslocamentos verticais extras */
+    .nudge-dn { margin-top:  1.8rem; }
+    .nudge-up { margin-top: -1.2rem; }
+
+    /* ─── PROCURADOS ─── */
+    .paper-wanted {
+      background: #f0e0a0;
+      border: 2px solid #8a5010;
+    }
+    .paper-wanted::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(ellipse 45px 32px at 18% 82%, rgba(110,65,8,.18) 0%, transparent 100%),
+        radial-gradient(ellipse 28px 20px at 80% 12%, rgba(80,40,5,.12) 0%, transparent 100%);
+    }
+
+    .wanted-header {
+      font-family: var(--font-head);
+      font-size: .64rem;
+      letter-spacing: .36em;
+      text-align: center;
+      color: var(--red);
+      border-top: 1.5px solid var(--red);
+      border-bottom: 1.5px solid var(--red);
+      padding: .26rem 0;
+      margin-bottom: .85rem;
+      text-transform: uppercase;
+    }
+    .silhouette { display: block; margin: 0 auto .75rem; opacity: .88; }
+
+    .wanted-name {
+      font-family: var(--font-head);
+      font-size: 1rem;
+      font-weight: 700;
+      text-align: center;
+      color: var(--ink);
+      border-bottom: 1px solid rgba(100,55,8,.35);
+      padding-bottom: .4rem;
+      margin-bottom: .5rem;
+      letter-spacing: .03em;
+    }
+    .wanted-desc {
+      font-family: var(--font-body);
+      font-size: .84rem;
+      color: #472808;
+      line-height: 1.52;
+      margin-bottom: .85rem;
+    }
+    .wanted-reward {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: .5rem;
+      background: var(--red);
+      color: var(--parch);
+      font-family: var(--font-head);
+      font-size: .78rem;
+      font-weight: 700;
+      letter-spacing: .07em;
+      padding: .35rem .8rem;
+    }
+    .wanted-reward .coins { font-size: 1.05rem; color: #ffe070; }
+    .dead-or-alive {
+      font-family: var(--font-head);
+      font-size: .58rem;
+      letter-spacing: .18em;
+      text-align: center;
+      color: rgba(140,35,8,.65);
+      margin-top: .45rem;
+      text-transform: uppercase;
+    }
+
+    /* ─── ENCOMENDAS ─── */
+    .paper-job { background: #f8f1da; }
+    .paper-job::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: radial-gradient(ellipse 38px 26px at 88% 88%, rgba(100,55,8,.1) 0%, transparent 100%);
+    }
+
+    .job-title {
+      font-family: var(--font-head);
+      font-size: .98rem;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: .45rem;
+      line-height: 1.3;
+    }
+    .job-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .4rem;
+      margin-bottom: .65rem;
+    }
+    .job-tag {
+      font-family: var(--font-head);
+      font-size: .58rem;
+      letter-spacing: .14em;
+      padding: .14rem .45rem;
+      border: 1px solid;
+      text-transform: uppercase;
+    }
+    .tag-perigo  { color: var(--red);   border-color: var(--red); }
+    .tag-viagem  { color: #1a4a80;      border-color: #1a4a80; }
+    .tag-magico  { color: #661890;      border-color: #661890; }
+    .tag-simples { color: #6a5020;      border-color: #6a5020; }
+    .tag-urgente {
+      color: var(--red-warm); border-color: var(--red-warm);
+      animation: blink-tag 1.6s ease-in-out infinite;
+    }
+    @keyframes blink-tag { 0%,100%{opacity:1} 50%{opacity:.4} }
+
+    .job-body {
+      font-family: var(--font-body);
+      font-size: .9rem;
+      color: #3a1e08;
+      line-height: 1.55;
+      margin-bottom: .85rem;
+    }
+    .job-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: .5rem;
+      border-top: 1px solid rgba(100,55,8,.22);
+      padding-top: .5rem;
+    }
+    .job-reward {
+      font-family: var(--font-head);
+      font-size: .75rem;
+      font-weight: 700;
+      color: var(--green);
+    }
+    .job-reward span { font-size: 1.1rem; color: #b89010; }
+    .job-contact {
+      font-family: var(--font-body);
+      font-size: .75rem;
+      font-style: italic;
+      color: var(--ink-faint);
+      text-align: right;
+    }
+
+    /* carimbo CUMPRIDA */
+    .stamp-done {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%) rotate(-24deg);
+      font-family: var(--font-head);
+      font-size: 1.9rem;
+      font-weight: 700;
+      letter-spacing: .1em;
+      color: rgba(155,35,8,.42);
+      border: 4px solid rgba(155,35,8,.32);
+      padding: .18rem .7rem;
+      pointer-events: none;
+      white-space: nowrap;
+    }
+
+    /* ─── RUMORES ─── */
+    .paper-rumor {
+      background: #ece4c4;
+      /* borda rasgada no fundo */
+      clip-path: polygon(
+        0% 0%, 100% 0%,
+        100% 87%, 97% 91%, 93% 88%, 89% 93%, 85% 89%,
+        81% 94%, 77% 90%, 73% 95%, 69% 91%, 65% 95%,
+        61% 91%, 57% 94%, 53% 90%, 49% 93%, 45% 89%,
+        41% 93%, 37% 90%, 33% 94%, 29% 91%, 25% 95%,
+        21% 91%, 17% 95%, 13% 91%, 9% 94%, 5% 90%, 2% 93%,
+        0% 89%
+      );
+      padding-bottom: 2.2rem;
+    }
+    .rumor-prefix {
+      display: block;
+      font-family: 'Caveat', cursive;
+      font-size: .85rem;
+      color: var(--ink-faint);
+      margin-bottom: .2rem;
+    }
+    .rumor-text {
+      font-family: 'Caveat', cursive;
+      font-size: 1.22rem;
+      color: var(--ink);
+      line-height: 1.45;
+    }
+    .rumor-sig {
+      display: block;
+      font-family: 'Caveat', cursive;
+      font-size: .88rem;
+      color: var(--ink-faint);
+      font-style: italic;
+      margin-top: .7rem;
+      text-align: right;
+    }
+
+    /* ─── Bilhete amarelo ─── */
+    .paper-sticky {
+      background: #f8ee80;
+      font-family: 'Caveat', cursive;
+      font-size: 1.1rem;
+      color: #2e1a06;
+      max-width: 210px;
+      line-height: 1.5;
+    }
+
+    /* ─── Rodapé do quadro ─── */
+    .board-disclaimer {
+      text-align: center;
+      margin-top: 3.5rem;
+      font-family: var(--font-head);
+      font-size: .62rem;
+      letter-spacing: .14em;
+      color: rgba(245,232,192,.28);
+      text-transform: uppercase;
+      max-width: 700px;
+      margin-left: auto;
+      margin-right: auto;
+      line-height: 1.8;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ══ HEADER ══ -->
+  <header class="site-header">
+    <div class="header-corners"></div>
+    <div class="header-corners-bottom"></div>
+    <div class="site-title">Bardos & Bruxos</div>
+    <div class="header-divider"><span>✦</span></div>
+    <div class="site-tagline">Uma terra antiga · Velhos encantamentos · Seres místicos</div>
+  </header>
+
+  <!-- ══ NAV ══ -->
+  <nav class="site-nav">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-link">Início</a>
+      <a href="contos.html" class="nav-link">Sagas &amp; Contos</a>
+      <a href="personagens.html" class="nav-link">Personagens</a>
+      <a href="grimorio.html" class="nav-link">Grimório</a>
+      <a href="jornal.html" class="nav-link">Jornal</a>
+      <a href="cronologia.html" class="nav-link">Cronologia</a>
+      <a href="lugares.html" class="nav-link">Lugares</a>
+      <a href="taverna.html" class="nav-link active">Taverna</a>
+      <a href="correspondencias.html" class="nav-link">Correspondências</a>
+      <a href="bestiario.html" class="nav-link">Bestiário</a>
+      <a href="magias.html" class="nav-link">Magias</a>
+      <a href="oraculo.html" class="nav-link">Oráculo</a>
+      <a href="diario.html" class="nav-link">Diário</a>
+      <a href="biblioteca.html" class="nav-link">Biblioteca</a>
+      <a href="reliquias.html" class="nav-link">Relíquias</a>
+      <a href="faccoes.html" class="nav-link">Facções</a>
+      <a href="procurado.html" class="nav-link">Procurado</a>
+      <a href="sobre.html" class="nav-link">Sobre</a>
+    </div>
+  </nav>
+
+  <!-- ══ QUADRO ══ -->
+  <div class="tavern-outer">
+
+    <div class="board-title">
+      <h1>Quadro de Avisos</h1>
+      <p class="board-sub">Taverna do Cervo Negro &middot; Elenwel, Solmara</p>
+    </div>
+
+    <div class="keeper-note">
+      <strong>— Nota do Taberneiro:</strong> "Não me responsabilizo por nada afixado aqui. Recompensas são de quem anuncia. Rumores são de quem acredita. Bebidas, essas sim, são minhas."
+    </div>
+
+    <div class="board-grid">
+
+      <!-- ══════════════════════════════
+           COLUNA 1 — PROCURADOS
+      ══════════════════════════════ -->
+      <div class="board-cluster">
+        <div class="cluster-label">⚔ Procurados ⚔</div>
+
+        <!-- Procurado 1 — O Homem da Capa Negra -->
+        <div class="paper paper-wanted pin-red rot-2 reveal">
+          <div class="wanted-header">⚔ Procurado ⚔</div>
+          <svg class="silhouette" width="78" height="100" viewBox="0 0 78 100">
+            <!-- cabeça -->
+            <ellipse cx="39" cy="17" rx="12" ry="13" fill="#2a1206"/>
+            <!-- capa/capuz -->
+            <path d="M21 32 Q14 26 18 17 Q28 6 39 8 Q50 6 60 17 Q64 26 57 32 L54 58 Q49 47 39 46 Q29 47 24 58 Z" fill="#2a1206"/>
+            <!-- corpo + capa -->
+            <path d="M24 58 Q26 78 28 94 L34 94 L37 72 L41 72 L44 94 L50 94 Q52 78 54 58 Q49 50 39 50 Q29 50 24 58Z" fill="#2a1206"/>
+            <!-- braços -->
+            <path d="M24 58 Q13 64 10 78 L16 80 Q21 68 27 64Z" fill="#2a1206"/>
+            <path d="M54 58 Q65 64 68 78 L62 80 Q57 68 51 64Z" fill="#2a1206"/>
+            <!-- ? -->
+            <text x="39" y="40" text-anchor="middle" font-size="15" fill="rgba(245,228,175,.45)" font-family="serif" font-weight="bold">?</text>
+          </svg>
+          <div class="wanted-name">O Homem da Capa Negra</div>
+          <div class="wanted-desc">
+            Visto por último nas docas de Elenwel. Altura acima da média. Fala com sotaque das Ilhas. Acusado de roubo de relíquias do Templo de Auros e desaparecimento de três guardas da cidade.
+          </div>
+          <div class="wanted-reward">RECOMPENSA: <span class="coins">⬡ 500</span> coroas</div>
+          <div class="dead-or-alive">morto ou vivo — prefira vivo</div>
+        </div>
+
+        <!-- Procurado 2 — A Bruxa do Porto -->
+        <div class="paper paper-wanted pin-black rot-6 nudge-dn reveal">
+          <div class="wanted-header">⚔ Procurada ⚔</div>
+          <svg class="silhouette" width="78" height="100" viewBox="0 0 78 100">
+            <!-- chapéu -->
+            <path d="M24 20 Q39 6 54 20 L51 24 Q39 12 27 24Z" fill="#180a02"/>
+            <rect x="20" y="23" width="38" height="5" rx="2" fill="#1e0e04"/>
+            <!-- cabeça -->
+            <ellipse cx="39" cy="33" rx="11" ry="12" fill="#2a1206"/>
+            <!-- cabelo comprido -->
+            <path d="M28 28 Q22 48 24 62 L29 61 Q30 45 31 28Z" fill="#2a1206"/>
+            <path d="M50 28 Q56 48 54 62 L49 61 Q48 45 47 28Z" fill="#2a1206"/>
+            <!-- corpo -->
+            <path d="M26 50 Q20 55 20 70 L28 73 L30 90 L36 90 L39 70 L42 90 L48 90 L50 73 L58 70 Q58 55 52 50 Q46 44 39 44 Q32 44 26 50Z" fill="#2a1206"/>
+            <!-- estrela no chapéu -->
+            <text x="39" y="22" text-anchor="middle" font-size="7" fill="rgba(245,228,175,.5)" font-family="serif">★</text>
+          </svg>
+          <div class="wanted-name">A Bruxa do Porto</div>
+          <div class="wanted-desc">
+            Bruxa de contrato. Vende encantamentos de manipulação e esquecimento. Seus clientes nunca se lembram de tê-la contratado. <em>Não olhe nos olhos.</em>
+          </div>
+          <div class="wanted-reward">RECOMPENSA: <span class="coins">⬡ 300</span> coroas</div>
+          <div class="dead-or-alive">viva e consciente — obrigatório</div>
+        </div>
+
+        <!-- Procurado 3 — Trio de desertores -->
+        <div class="paper paper-wanted pin-red rot-4 nudge-up reveal">
+          <div class="wanted-header" style="font-size:.6rem">⚔ Procurados — Grupo ⚔</div>
+          <div style="display:flex;justify-content:center;gap:.6rem;margin:.5rem 0 .8rem">
+            <svg width="38" height="54" viewBox="0 0 38 54" fill="#2a1206">
+              <ellipse cx="19" cy="9" rx="7" ry="7"/>
+              <path d="M11 20 Q9 30 10 46 L15 46 L17 32 L21 32 L23 46 L28 46 Q29 30 27 20 Q23 13 19 13 Q15 13 11 20Z"/>
+            </svg>
+            <svg width="38" height="54" viewBox="0 0 38 54" fill="#2a1206">
+              <ellipse cx="19" cy="9" rx="7" ry="7"/>
+              <path d="M11 20 Q9 30 10 46 L15 46 L17 32 L21 32 L23 46 L28 46 Q29 30 27 20 Q23 13 19 13 Q15 13 11 20Z"/>
+            </svg>
+            <svg width="38" height="54" viewBox="0 0 38 54" fill="#2a1206">
+              <ellipse cx="19" cy="9" rx="7" ry="7"/>
+              <path d="M11 20 Q9 30 10 46 L15 46 L17 32 L21 32 L23 46 L28 46 Q29 30 27 20 Q23 13 19 13 Q15 13 11 20Z"/>
+            </svg>
+          </div>
+          <div class="wanted-name" style="font-size:.88rem">Três Desertores de Elenwel</div>
+          <div class="wanted-desc" style="font-size:.82rem">
+            Ex-guardas da 4ª Legião. Desertaram com o cofre do capitão. Distinguíveis pelo brasão de leão rasgado na armadura.
+          </div>
+          <div class="wanted-reward" style="font-size:.75rem">RECOMPENSA: <span class="coins">⬡ 150</span> por cabeça</div>
+          <div class="dead-or-alive">vivos — para julgamento público</div>
+        </div>
+
+      </div>
+
+      <!-- ══════════════════════════════
+           COLUNA 2 — ENCOMENDAS
+      ══════════════════════════════ -->
+      <div class="board-cluster">
+        <div class="cluster-label">⚙ Encomendas ⚙</div>
+
+        <!-- Encomenda 1 — CUMPRIDA -->
+        <div class="paper paper-job pin-green rot-3 reveal" style="opacity:.65">
+          <div class="job-title">Escolta para Caravana — Rota Norte</div>
+          <div class="job-meta">
+            <span class="job-tag tag-viagem">Viagem</span>
+            <span class="job-tag tag-perigo">Perigo Moderado</span>
+          </div>
+          <div class="job-body">
+            2 a 4 espadas para acompanhar caravana de Elenwel até o Posto Cinza. 7 dias de viagem. Comida e pousada incluídas no acerto.
+          </div>
+          <div class="job-footer">
+            <div class="job-reward">⬡ <span>50</span> coroas / pessoa</div>
+            <div class="job-contact">Marta · Armazém Sul, porta 3</div>
+          </div>
+          <div class="stamp-done">CUMPRIDA</div>
+        </div>
+
+        <!-- Encomenda 2 — Artefato roubado -->
+        <div class="paper paper-job pin-yellow rot-5 nudge-dn reveal">
+          <div class="job-title">Recuperar Artefato Roubado</div>
+          <div class="job-meta">
+            <span class="job-tag tag-magico">Arcano</span>
+            <span class="job-tag tag-perigo">Perigo Alto</span>
+            <span class="job-tag tag-urgente">Urgente</span>
+          </div>
+          <div class="job-body">
+            Um relicário de prata com runa de contenção foi furtado do meu estabelecimento. O conteúdo <em>não pode</em> ser aberto por leigos. Recompensa generosa. Discrição obrigatória.
+          </div>
+          <div class="job-footer">
+            <div class="job-reward">⬡ <span>200</span> coroas</div>
+            <div class="job-contact">Pergunte por "o alquimista"<br>2º andar desta taverna</div>
+          </div>
+        </div>
+
+        <!-- Encomenda 3 — Ratos -->
+        <div class="paper paper-job pin-green rot-2 reveal">
+          <div class="job-title">Infestação de Ratos — Celeiro Orwel</div>
+          <div class="job-meta">
+            <span class="job-tag tag-simples">Simples</span>
+          </div>
+          <div class="job-body">
+            Ratos no celeiro. Muitos ratos. Talvez grandes demais para serem ratos normais. Temos crianças. Por favor venha logo.
+          </div>
+          <div class="job-footer">
+            <div class="job-reward">⬡ <span>30</span> coroas</div>
+            <div class="job-contact">Família Orwel<br>Rua das Oliveiras, 14</div>
+          </div>
+        </div>
+
+        <!-- Encomenda 4 — Entrega a Kala -->
+        <div class="paper paper-job pin-blue rot-7 nudge-dn reveal">
+          <div class="job-title">Entrega Urgente — Porto de Kala</div>
+          <div class="job-meta">
+            <span class="job-tag tag-viagem">Mar</span>
+            <span class="job-tag tag-urgente">Urgente</span>
+          </div>
+          <div class="job-body">
+            Encomenda lacrada para o Arquipélago de Kala. Não pergunte o conteúdo. Não abra o pacote. Não fale com os homens de verde no porto. Recompensa somente na entrega.
+          </div>
+          <div class="job-footer">
+            <div class="job-reward">⬡ <span>80</span> coroas</div>
+            <div class="job-contact"><em>sem assinatura</em></div>
+          </div>
+        </div>
+
+        <!-- Bilhete amarelo -->
+        <div class="paper paper-sticky pin-yellow rot-8 nudge-up reveal">
+          SE ALGUÉM VIR MEU CHAPÉU AZUL<br>
+          com a pena de fênix quebrada,<br>
+          favor devolver. Não morde.<br><br>
+          — T.
+        </div>
+
+      </div>
+
+      <!-- ══════════════════════════════
+           COLUNA 3 — RUMORES
+      ══════════════════════════════ -->
+      <div class="board-cluster">
+        <div class="cluster-label">✦ Rumores ✦</div>
+
+        <div class="paper paper-rumor pin-black rot-4 reveal">
+          <span class="rumor-prefix">ouvi dizer que...</span>
+          <p class="rumor-text">A floresta das sombras avançou dois metros na última lua cheia. O moinho do velho Cestan sumiu. Ele também.</p>
+          <span class="rumor-sig">— um fazendeiro muito ansioso</span>
+        </div>
+
+        <div class="paper paper-rumor pin-blue rot-6 nudge-dn reveal">
+          <span class="rumor-prefix">juro que é verdade —</span>
+          <p class="rumor-text">Vi o navio fantasma com meus próprios olhos. Nenhuma vela. Nenhuma tripulação. Mas havia música vindo do porão.</p>
+          <span class="rumor-sig">— Daltonio, marinheiro (tinha bebido)</span>
+        </div>
+
+        <div class="paper paper-rumor pin-yellow rot-2 nudge-up reveal">
+          <span class="rumor-prefix">cuidado —</span>
+          <p class="rumor-text">Tem um homem no mercado vendendo "especiarias raras". As especiarias são normais. O homem não é.</p>
+          <span class="rumor-sig">— anônimo</span>
+        </div>
+
+        <div class="paper paper-rumor pin-purple rot-5 reveal">
+          <span class="rumor-prefix">dizem que...</span>
+          <p class="rumor-text">O ouro das ruínas da Torre Leste traz maldição. Os três aventureiros que o pegaram viraram pedra, bronze e vidro. Nessa ordem.</p>
+          <span class="rumor-sig">— alguém que prefere não se identificar</span>
+        </div>
+
+        <div class="paper paper-rumor pin-red rot-3 nudge-dn reveal">
+          <span class="rumor-prefix">não confirmado —</span>
+          <p class="rumor-text">O rei não está bem. A corte nega. Mas o físico real foi visto saindo do castelo às três da manhã carregando um baú e não voltou.</p>
+          <span class="rumor-sig">— Um guarda que fala demais</span>
+        </div>
+
+        <!-- Rumor bombástico — Athos -->
+        <div class="paper paper-rumor pin-red rot-7 nudge-up reveal" style="background:#f5ddd0; border-top: 3px solid var(--red);">
+          <span class="rumor-prefix" style="color:var(--red); font-weight:700; font-size:1rem">ATENÇÃO —</span>
+          <p class="rumor-text" style="font-size:1.5rem; font-weight:700; color:var(--red)">Athos Arcturus foi visto. Vivo. Em Elenwel.</p>
+          <span class="rumor-sig" style="color:#8a3010">— papel rasgado nas bordas, sem assinatura</span>
+        </div>
+
+      </div>
+
+    </div><!-- /board-grid -->
+
+    <p class="board-disclaimer">
+      O quadro de avisos da Taverna do Cervo Negro não se responsabiliza por informações falsas, missões fatais,<br>
+      rumores infundados ou quaisquer consequências decorrentes da crença nas informações aqui afixadas.<br>
+      ✦ Elenwel, Solmara ✦
+    </p>
+
+  </div><!-- /tavern-outer -->
+
+  <!-- ══ RODAPÉ ══ -->
+  <footer class="site-footer">
+    <div class="footer-links">
+      <a href="contos.html">Sagas</a>
+      <a href="personagens.html">Personagens</a>
+      <a href="grimorio.html">Grimório</a>
+      <a href="jornal.html">Jornal</a>
+    </div>
+    <br>
+    <p class="footer-copy">Bardos & Bruxos &middot; Documentado pelo explorador Albert Kust</p>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+
+</html>

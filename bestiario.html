@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bestiário — Contos das Três Terras</title>
+  <meta name="description" content="Criaturas catalogadas por Albert Kust em suas viagens pelas Três Terras. Comportamento, habitat e nível de perigo.">
+  <meta name="theme-color" content="#2a1208">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Bestiário das Três Terras">
+  <meta property="og:description" content="Criaturas catalogadas pelo explorador Albert Kust. Do inofensivo Veador de Âmbar ao terrível Devorador de Nomes.">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Cinzel+Decorative:wght@400;700&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="header-corners"></div>
+    <div class="header-corners-bottom"></div>
+    <div class="site-title">Bardos & Bruxos</div>
+    <div class="header-divider"><span>✦</span></div>
+    <div class="site-tagline">Uma terra antiga · Velhos encantamentos · Seres místicos</div>
+  </header>
+
+  <nav class="site-nav">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-link">Início</a>
+      <a href="contos.html" class="nav-link">Sagas &amp; Contos</a>
+      <a href="personagens.html" class="nav-link">Personagens</a>
+      <a href="grimorio.html" class="nav-link">Grimório</a>
+      <a href="jornal.html" class="nav-link">Jornal</a>
+      <a href="cronologia.html" class="nav-link">Cronologia</a>
+      <a href="lugares.html" class="nav-link">Lugares</a>
+      <a href="taverna.html" class="nav-link">Taverna</a>
+      <a href="correspondencias.html" class="nav-link">Correspondências</a>
+      <a href="bestiario.html" class="nav-link active">Bestiário</a>
+      <a href="magias.html" class="nav-link">Magias</a>
+      <a href="oraculo.html" class="nav-link">Oráculo</a>
+      <a href="diario.html" class="nav-link">Diário</a>
+      <a href="biblioteca.html" class="nav-link">Biblioteca</a>
+      <a href="reliquias.html" class="nav-link">Relíquias</a>
+      <a href="faccoes.html" class="nav-link">Facções</a>
+      <a href="procurado.html" class="nav-link">Procurado</a>
+      <a href="sobre.html" class="nav-link">Sobre</a>
+    </div>
+  </nav>
+
+  <div class="page-wrap">
+    <div class="page-layout">
+
+      <main>
+
+        <div class="box reveal">
+          <div class="box-header">
+            <span class="box-title">Bestiário das Três Terras</span>
+            <span class="badge">8 criaturas</span>
+          </div>
+          <div class="box-body">
+            <p class="widget-text" style="margin-bottom:1rem;">
+              Criaturas catalogadas por Albert Kust ao longo de suas expedições. Algumas foram observadas de longe.
+              Outras, de perto demais.
+            </p>
+            <!-- Filtros -->
+            <div style="display:flex;flex-wrap:wrap;gap:0.4rem;margin-bottom:0.6rem;">
+              <button class="btn btn-primary bestia-filter active" data-filter="all">Todas</button>
+              <button class="btn btn-secondary bestia-filter" data-filter="aurilandia">Solmara</button>
+              <button class="btn btn-secondary bestia-filter" data-filter="sombras">Terra das Sombras</button>
+              <button class="btn btn-secondary bestia-filter" data-filter="kala">Ilhas de Kala</button>
+              <button class="btn btn-secondary bestia-filter" data-filter="oceano">Oceano</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Grade de criaturas -->
+        <div class="bestia-grid reveal">
+
+          <div class="bestia-card" data-terra="aurilandia">
+            <div class="bestia-card-header">
+              <div>
+                <div class="bestia-terra bestia-terra--aurilandia">Solmara</div>
+                <div class="bestia-nome">Veador de Âmbar</div>
+              </div>
+              <div class="bestia-perigo" data-nivel="1">
+                <span title="Nível de perigo: 1">☠</span><span>☠</span><span>☠</span><span>☠</span><span>☠</span>
+              </div>
+            </div>
+            <p class="bestia-desc">Cervídeo de chifres dourados que habita as planícies centrais. Migra em grupos de sete ao pôr do sol — onde pisa, o solo fica fértil por uma estação inteira.</p>
+            <div class="bestia-nota">"Segui uma manada por três dias. Nunca me senti tão bem-vindo em lugar algum." — A. Kust</div>
+          </div>
+
+          <div class="bestia-card" data-terra="sombras">
+            <div class="bestia-card-header">
+              <div>
+                <div class="bestia-terra bestia-terra--sombras">Terra das Sombras</div>
+                <div class="bestia-nome">Grisolha</div>
+              </div>
+              <div class="bestia-perigo" data-nivel="4">
+                <span title="Nível de perigo: 4">☠</span><span>☠</span><span>☠</span><span>☠</span><span>☠</span>
+              </div>
+            </div>
+            <p class="bestia-desc">Lobo descomunal com pelo que absorve luz — à distância, parece apenas uma ausência de floresta. Caça em silêncio absoluto, comunicando-se com a matilha por vibrações no solo.</p>
+            <div class="bestia-nota">"Só percebi que havia quatro delas quando já era tarde demais para contar." — A. Kust</div>
+          </div>
+
+          <div class="bestia-card" data-terra="kala">
+            <div class="bestia-card-header">
+              <div>
+                <div class="bestia-terra bestia-terra--kala">Ilhas de Kala</div>
+                <div class="bestia-nome">Kalamara</div>
+              </div>
+              <div class="bestia-perigo" data-nivel="3">
+                <span title="Nível de perigo: 3">☠</span><span>☠</span><span>☠</span><span>☠</span><span>☠</span>
+              </div>
+            </div>
+            <p class="bestia-desc">Figura aquática de pele translúcida e cabelos feitos de algas vivas. Entoa melodias que desorientam navegantes — não por maldade, dizem os locais, mas por solidão insuportável.</p>
+            <div class="bestia-nota">"Ouvi o canto por quarenta minutos antes de perceber que estava remando para o fundo do mar." — A. Kust</div>
+          </div>
+
+          <div class="bestia-card" data-terra="oceano">
+            <div class="bestia-card-header">
+              <div>
+                <div class="bestia-terra bestia-terra--oceano">Oceano</div>
+                <div class="bestia-nome">Espectro do Convés</div>
+              </div>
+              <div class="bestia-perigo" data-nivel="5">
+                <span title="Nível de perigo: 5">☠</span><span>☠</span><span>☠</span><span>☠</span><span>☠</span>
+              </div>
+            </div>
+            <p class="bestia-desc">Aparição que surge em navios que cruzam a Faixa Morta. Toma a forma de um tripulante morto e sussurra coordenadas erradas ao timoneiro. Sempre conhece o seu nome.</p>
+            <div class="bestia-nota">"O capitão jurava que o navegador morto em Kala estava de volta. Preferi não perguntar o que ele disse." — A. Kust</div>
+          </div>
+
+          <div class="bestia-card" data-terra="sombras">
+            <div class="bestia-card-header">
+              <div>
+                <div class="bestia-terra bestia-terra--sombras">Terra das Sombras</div>
+                <div class="bestia-nome">Enraizante</div>
+              </div>
+              <div class="bestia-perigo" data-nivel="3">
+                <span title="Nível de perigo: 3">☠</span><span>☠</span><span>☠</span><span>☠</span><span>☠</span>
+              </div>
+            </div>
+            <p class="bestia-desc">Planta predatória que imita uma árvore de descanso, com tronco largo e raízes que formam assentos naturais. Quando uma criatura repousa contra ela, as raízes se movem — devagar demais para perceber.</p>
+            <div class="bestia-nota">"A diferença entre um Enraizante e uma árvore comum é o cheiro levemente adocicado. Aprendi da pior maneira." — A. Kust</div>
+          </div>
+
+          <div class="bestia-card" data-terra="kala">
+            <div class="bestia-card-header">
+              <div>
+                <div class="bestia-terra bestia-terra--kala">Kala · Solmara</div>
+                <div class="bestia-nome">Aurokala</div>
+              </div>
+              <div class="bestia-perigo" data-nivel="2">
+                <span title="Nível de perigo: 2">☠</span><span>☠</span><span>☠</span><span>☠</span><span>☠</span>
+              </div>
+            </div>
+            <p class="bestia-desc">Falcão de envergadura impressionante com penas que refletem luz solar em padrões usados como linguagem. Considerado sagrado em Kala — seus voos são interpretados como mensagens dos ancestrais.</p>
+            <div class="bestia-nota">"Um exemplar pousou no meu ombro por dez segundos. Os ilhéus me olharam diferente o resto da semana." — A. Kust</div>
+          </div>
+
+          <div class="bestia-card" data-terra="sombras">
+            <div class="bestia-card-header">
+              <div>
+                <div class="bestia-terra bestia-terra--sombras">Terra das Sombras</div>
+                <div class="bestia-nome">Devorador de Nomes</div>
+              </div>
+              <div class="bestia-perigo" data-nivel="5">
+                <span title="Nível de perigo: 5">☠</span><span>☠</span><span>☠</span><span>☠</span><span>☠</span>
+              </div>
+            </div>
+            <p class="bestia-desc">Entidade sem forma fixa que habita as profundezas da floresta. Não ataca o corpo — aproxima-se de viajantes dormindo e, ao amanhecer, a vítima não lembra quem é. O nome vai primeiro.</p>
+            <div class="bestia-nota">"Encontrei um homem nas bordas da floresta que não sabia seu próprio nome. Tinha os olhos de quem ainda procura algo muito familiar." — A. Kust</div>
+          </div>
+
+          <div class="bestia-card" data-terra="oceano">
+            <div class="bestia-card-header">
+              <div>
+                <div class="bestia-terra bestia-terra--oceano">Oceano · Kala</div>
+                <div class="bestia-nome">Kalunda</div>
+              </div>
+              <div class="bestia-perigo" data-nivel="1">
+                <span title="Nível de perigo: 1">☠</span><span>☠</span><span>☠</span><span>☠</span><span>☠</span>
+              </div>
+            </div>
+            <p class="bestia-desc">Quelônio de casco que pode chegar ao tamanho de uma casa pequena. Algumas ilhas de Kala são, na verdade, Kalundas que não se movem há tanto tempo que a vegetação cresceu sobre seus cascos.</p>
+            <div class="bestia-nota">"Passei uma noite acampado numa ilha que roncava. Não pretendo repetir a experiência, mas foi absolutamente magnífico." — A. Kust</div>
+          </div>
+
+        </div><!-- /bestia-grid -->
+
+      </main>
+
+      <aside class="sidebar">
+
+        <div class="widget">
+          <div class="widget-header"><span class="widget-title">Nível de Perigo</span></div>
+          <div class="widget-body">
+            <ul class="widget-list">
+              <li><span style="color:var(--gold)">☠</span> · Inofensivo</li>
+              <li><span style="color:var(--gold)">☠☠</span> · Cauteloso</li>
+              <li><span style="color:var(--gold)">☠☠☠</span> · Perigoso</li>
+              <li><span style="color:var(--red)">☠☠☠☠</span> · Letal</li>
+              <li><span style="color:var(--red)">☠☠☠☠☠</span> · Evitar</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="widget">
+          <div class="widget-header"><span class="widget-title">Por Território</span></div>
+          <div class="widget-body">
+            <ul class="widget-list">
+              <li>Solmara — 1 criatura</li>
+              <li>Terra das Sombras — 3 criaturas</li>
+              <li>Ilhas de Kala — 2 criaturas</li>
+              <li>Oceano — 2 criaturas</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="widget">
+          <div class="widget-header"><span class="widget-title">Nota do Catalogador</span></div>
+          <div class="widget-body">
+            <p class="widget-text">
+              "Este bestiário não é completo. Nunca será. Há criaturas na Terra das Sombras que ainda
+              não foram vistas — apenas ouvidas, e apenas de longe."
+              <br><br>— A. Kust
+            </p>
+          </div>
+        </div>
+
+        <div class="widget">
+          <div class="widget-header"><span class="widget-title">Relacionado</span></div>
+          <div class="widget-body">
+            <ul class="widget-nav">
+              <li><a href="grimorio.html">Grimório Arcano</a></li>
+              <li><a href="magias.html">Feitiços &amp; Magias</a></li>
+              <li><a href="lugares.html">Lugares das Três Terras</a></li>
+            </ul>
+          </div>
+        </div>
+
+      </aside>
+
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p>Contos das Três Terras &copy; 2026 · Documentado por Albert Kust</p>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script>
+  (function() {
+    const btns  = document.querySelectorAll('.bestia-filter');
+    const cards = document.querySelectorAll('.bestia-card');
+    btns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        btns.forEach(b => { b.classList.remove('active'); b.className = b.className.replace('btn-primary','btn-secondary'); });
+        btn.classList.add('active');
+        btn.className = btn.className.replace('btn-secondary','btn-primary');
+        const f = btn.dataset.filter;
+        cards.forEach(c => {
+          c.style.display = (f === 'all' || c.dataset.terra === f) ? '' : 'none';
+        });
+      });
+    });
+  })();
+  </script>
+</body>
+</html>

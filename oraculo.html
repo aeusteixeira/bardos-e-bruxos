@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>A Chama Anciã — Oráculo · Bardos & Bruxos</title>
+  <meta name="description" content="Consulte a Chama Anciã. Fogo umbral que não queima matéria — queima essência. O oráculo das Três Terras.">
+  <meta name="theme-color" content="#2a1208">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="A Chama Anciã — Oráculo das Três Terras">
+  <meta property="og:description" content="Fogo de origem umbral. Não queima matéria — queima essência. Toque a chama.">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Cinzel+Decorative:wght@400;700&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    /* ════════ A CHAMA ANCIÃ — ORÁCULO ════════ */
+
+    .oraculo-outer {
+      min-height: 90vh;
+      background:
+        radial-gradient(ellipse 500px 400px at 50% 42%, rgba(50,15,3,.6) 0%, transparent 68%),
+        radial-gradient(ellipse 200px 150px at 50% 42%, rgba(90,30,0,.3) 0%, transparent 50%),
+        linear-gradient(180deg, #020100 0%, #080300 50%, #0e0500 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 3.5rem 1.5rem 6rem;
+      gap: 2.8rem;
+    }
+
+    /* ── Cabeçalho ── */
+    .oraculo-head {
+      text-align: center;
+    }
+    .oraculo-eyebrow {
+      font-family: var(--font-head);
+      font-size: .52rem;
+      letter-spacing: .38em;
+      text-transform: uppercase;
+      color: rgba(196,144,32,.35);
+      margin-bottom: .55rem;
+    }
+    .oraculo-title {
+      font-family: 'Cinzel Decorative', serif;
+      font-size: clamp(2rem, 6vw, 3.4rem);
+      color: var(--gold-warm);
+      text-shadow: 0 0 80px rgba(196,100,0,.3), 0 2px 10px rgba(0,0,0,.95);
+      letter-spacing: .06em;
+      line-height: 1.05;
+      margin-bottom: .55rem;
+    }
+    .oraculo-legend {
+      font-family: 'EB Garamond', serif;
+      font-size: .92rem;
+      font-style: italic;
+      color: rgba(245,232,192,.3);
+      letter-spacing: .02em;
+    }
+
+    /* ── Instrução ── */
+    .oraculo-instrucao {
+      font-family: 'EB Garamond', serif;
+      font-size: 1.05rem;
+      font-style: italic;
+      color: rgba(245,232,192,.38);
+      text-align: center;
+      line-height: 2;
+      letter-spacing: .015em;
+    }
+
+    /* ── Área ritual ── */
+    .ritual {
+      position: relative;
+      width: 280px;
+      height: 280px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Anéis decorativos */
+    .ritual-ring {
+      position: absolute;
+      top: 50%; left: 50%;
+      border-radius: 50%;
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+      transition: border-color .8s ease, box-shadow .8s ease;
+    }
+    .ritual-ring--1 {
+      width: 190px; height: 190px;
+      border: 1px solid rgba(196,144,32,.2);
+    }
+    .ritual-ring--2 {
+      width: 228px; height: 228px;
+      border: 1px solid rgba(196,144,32,.1);
+    }
+    .ritual-ring--3 {
+      width: 268px; height: 268px;
+      border: 1px solid rgba(196,144,32,.05);
+    }
+
+    /* Marcas cardinais no anel 1 */
+    .ritual-mark {
+      position: absolute;
+      width: 5px; height: 5px;
+      background: rgba(196,144,32,.45);
+      border-radius: 50%;
+      transition: background .8s ease;
+    }
+    .ritual-mark--n { top: -2px;    left: calc(50% - 2.5px); }
+    .ritual-mark--s { bottom: -2px; left: calc(50% - 2.5px); }
+    .ritual-mark--e { right: -2px;  top: calc(50% - 2.5px); }
+    .ritual-mark--w { left: -2px;   top: calc(50% - 2.5px); }
+
+    /* ── Botão / Chama ── */
+    .chama-btn {
+      position: relative;
+      z-index: 2;
+      background: none;
+      border: none;
+      padding: 0;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: .9rem;
+    }
+    .chama-btn:disabled { cursor: not-allowed; }
+    .chama-btn:disabled .chama { opacity: .5; }
+
+    .ritual-label {
+      font-family: var(--font-head);
+      font-size: .48rem;
+      letter-spacing: .3em;
+      text-transform: uppercase;
+      color: rgba(196,144,32,.28);
+      transition: opacity .4s;
+    }
+    .chama-btn:hover .ritual-label { color: rgba(196,144,32,.5); }
+    .chama-btn:disabled .ritual-label { opacity: 0; }
+
+    /* ── A Chama CSS ── */
+    .chama {
+      position: relative;
+      width: 80px;
+      height: 170px;
+      transition: filter 1s ease, transform .3s ease;
+    }
+    .chama-btn:hover .chama { transform: scaleY(1.04); }
+
+    /* Glow na base */
+    .chama-glow {
+      position: absolute;
+      bottom: 0; left: 50%;
+      transform: translateX(-50%);
+      width: 110px; height: 55px;
+      border-radius: 50%;
+      background: radial-gradient(ellipse, rgba(210,90,0,.32), transparent 70%);
+      animation: chamaGlowBreath 2.4s ease-in-out infinite;
+    }
+
+    /* Camadas da chama */
+    .chama-l {
+      position: absolute;
+      bottom: 4px;
+      left: 50%;
+      transform-origin: 50% 100%;
+      border-radius: 50% 50% 30% 30% / 56% 56% 44% 44%;
+    }
+
+    .chama-l--1 {
+      width: 62px; height: 138px;
+      margin-left: -31px;
+      background: linear-gradient(to top,
+        rgba(180,50,0,.98) 0%,
+        rgba(230,95,0,.8)  28%,
+        rgba(248,145,0,.45) 58%,
+        transparent 100%);
+      animation: tongue1 1.5s ease-in-out infinite alternate;
+    }
+    .chama-l--2 {
+      width: 42px; height: 112px;
+      margin-left: -21px;
+      background: linear-gradient(to top,
+        rgba(240,130,0,.95) 0%,
+        rgba(252,185,0,.75) 38%,
+        rgba(255,215,60,.35) 65%,
+        transparent 100%);
+      animation: tongue2 1.1s ease-in-out infinite alternate;
+    }
+    .chama-l--3 {
+      width: 24px; height: 80px;
+      margin-left: -12px;
+      background: linear-gradient(to top,
+        rgba(252,210,80,.98) 0%,
+        rgba(255,240,160,.8) 45%,
+        rgba(255,252,220,.3) 70%,
+        transparent 100%);
+      animation: tongue3 .75s ease-in-out infinite alternate;
+    }
+
+    @keyframes tongue1 {
+      0%   { transform: scaleX(1)    scaleY(1)    rotate(-2.5deg); }
+      100% { transform: scaleX(.87)  scaleY(1.06) rotate(2.5deg);  }
+    }
+    @keyframes tongue2 {
+      0%   { transform: scaleX(1)    scaleY(1)    rotate(2deg); }
+      100% { transform: scaleX(.84)  scaleY(1.09) rotate(-3deg); }
+    }
+    @keyframes tongue3 {
+      0%   { transform: scaleX(1)    scaleY(1); }
+      100% { transform: scaleX(.78)  scaleY(1.14); }
+    }
+    @keyframes chamaGlowBreath {
+      0%, 100% { opacity: .65; transform: translateX(-50%) scale(1);   }
+      50%      { opacity: 1;   transform: translateX(-50%) scale(1.25); }
+    }
+
+    /* ── Estados da chama ── */
+
+    /* Consultando: surto */
+    .chama.consultando .chama-l--1 { animation-duration: .7s; }
+    .chama.consultando .chama-l--2 { animation-duration: .5s; }
+    .chama.consultando .chama-l--3 { animation-duration: .35s; }
+    .chama.consultando { transform: scaleY(1.14) scaleX(.94); }
+    .chama.consultando .chama-glow { animation-duration: .9s; }
+
+    /* Favorável — esmeralda */
+    .chama.favoravel {
+      filter: sepia(.55) hue-rotate(92deg) saturate(2.4) brightness(1.12);
+    }
+    .ritual.favoravel .ritual-ring--1 {
+      border-color: rgba(40,180,80,.3);
+      box-shadow: 0 0 30px rgba(20,160,50,.08);
+    }
+    .ritual.favoravel .ritual-mark { background: rgba(40,200,80,.6); }
+
+    /* Contrário — carmesim */
+    .chama.contrario {
+      filter: sepia(.7) hue-rotate(-20deg) saturate(2) brightness(.88);
+    }
+    .ritual.contrario .ritual-ring--1 {
+      border-color: rgba(200,30,30,.3);
+      box-shadow: 0 0 30px rgba(180,10,10,.08);
+    }
+    .ritual.contrario .ritual-mark { background: rgba(220,40,40,.6); }
+
+    /* Ambíguo — âmbar intenso */
+    .chama.ambiguo {
+      filter: saturate(1.9) brightness(1.18);
+    }
+    .ritual.ambiguo .ritual-ring--1 {
+      border-color: rgba(196,144,32,.4);
+      box-shadow: 0 0 30px rgba(196,144,32,.1);
+    }
+
+    /* ── Visão revelada ── */
+    .oraculo-visao {
+      text-align: center;
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity .6s .1s, transform .6s .1s;
+      pointer-events: none;
+      max-width: 420px;
+    }
+    .oraculo-visao.visivel {
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: auto;
+    }
+
+    .visao-divisor {
+      width: 40px;
+      height: 1px;
+      background: rgba(196,144,32,.25);
+      margin: 0 auto 1.4rem;
+    }
+    .visao-titulo {
+      font-family: 'Cinzel Decorative', serif;
+      font-size: clamp(1.3rem, 4vw, 1.9rem);
+      letter-spacing: .04em;
+      line-height: 1.1;
+      margin-bottom: .9rem;
+      text-shadow: 0 0 30px currentColor;
+    }
+    .visao-titulo--favoravel { color: #60c870; }
+    .visao-titulo--contrario { color: #c85050; }
+    .visao-titulo--ambiguo   { color: #c8a030; }
+
+    .visao-texto {
+      font-family: 'EB Garamond', serif;
+      font-size: 1.05rem;
+      font-style: italic;
+      color: rgba(245,232,192,.62);
+      line-height: 1.85;
+      margin-bottom: 1.1rem;
+    }
+    .visao-nota {
+      font-family: var(--font-head);
+      font-size: .5rem;
+      letter-spacing: .22em;
+      text-transform: uppercase;
+      color: rgba(196,144,32,.3);
+      margin-bottom: 1.6rem;
+    }
+
+    .visao-novo {
+      font-family: var(--font-head);
+      font-size: .54rem;
+      letter-spacing: .24em;
+      text-transform: uppercase;
+      color: rgba(196,144,32,.45);
+      background: none;
+      border: 1px solid rgba(196,144,32,.2);
+      border-radius: 2px;
+      padding: .55rem 1.5rem;
+      cursor: pointer;
+      transition: color .2s, border-color .2s, background .2s;
+    }
+    .visao-novo:hover {
+      color: var(--gold-warm);
+      border-color: rgba(196,144,32,.5);
+      background: rgba(196,144,32,.06);
+    }
+  </style>
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="header-corners"></div>
+    <div class="header-corners-bottom"></div>
+    <div class="site-title">Bardos & Bruxos</div>
+    <div class="header-divider"><span>✦</span></div>
+    <div class="site-tagline">Uma terra antiga · Velhos encantamentos · Seres místicos</div>
+  </header>
+
+  <nav class="site-nav">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-link">Início</a>
+      <a href="contos.html" class="nav-link">Sagas &amp; Contos</a>
+      <a href="personagens.html" class="nav-link">Personagens</a>
+      <a href="grimorio.html" class="nav-link">Grimório</a>
+      <a href="jornal.html" class="nav-link">Jornal</a>
+      <a href="cronologia.html" class="nav-link">Cronologia</a>
+      <a href="lugares.html" class="nav-link">Lugares</a>
+      <a href="taverna.html" class="nav-link">Taverna</a>
+      <a href="correspondencias.html" class="nav-link">Correspondências</a>
+      <a href="bestiario.html" class="nav-link">Bestiário</a>
+      <a href="magias.html" class="nav-link">Magias</a>
+      <a href="oraculo.html" class="nav-link active">Oráculo</a>
+      <a href="diario.html" class="nav-link">Diário</a>
+      <a href="biblioteca.html" class="nav-link">Biblioteca</a>
+      <a href="reliquias.html" class="nav-link">Relíquias</a>
+      <a href="faccoes.html" class="nav-link">Facções</a>
+      <a href="procurado.html" class="nav-link">Procurado</a>
+      <a href="sobre.html" class="nav-link">Sobre</a>
+    </div>
+  </nav>
+
+  <div class="oraculo-outer">
+
+    <header class="oraculo-head reveal">
+      <p class="oraculo-eyebrow">Oráculo das Três Terras</p>
+      <h1 class="oraculo-title">A Chama Anciã</h1>
+      <p class="oraculo-legend">Fogo de origem umbral · não queima matéria, queima essência</p>
+    </header>
+
+    <p class="oraculo-instrucao reveal">
+      Forme sua questão em silêncio.<br>
+      Quando sentir o peso dela — toque a chama.
+    </p>
+
+    <!-- Espaço ritual -->
+    <div class="ritual reveal" id="ritual">
+
+      <!-- Anéis decorativos -->
+      <div class="ritual-ring ritual-ring--3" aria-hidden="true"></div>
+      <div class="ritual-ring ritual-ring--2" aria-hidden="true"></div>
+      <div class="ritual-ring ritual-ring--1" aria-hidden="true">
+        <span class="ritual-mark ritual-mark--n"></span>
+        <span class="ritual-mark ritual-mark--s"></span>
+        <span class="ritual-mark ritual-mark--e"></span>
+        <span class="ritual-mark ritual-mark--w"></span>
+      </div>
+
+      <!-- A Chama -->
+      <button class="chama-btn" id="chamaBtn" aria-label="Tocar a chama — consultar o oráculo">
+        <div class="chama" id="chama">
+          <div class="chama-glow"></div>
+          <div class="chama-l chama-l--1"></div>
+          <div class="chama-l chama-l--2"></div>
+          <div class="chama-l chama-l--3"></div>
+        </div>
+        <p class="ritual-label" id="ritualLabel" aria-hidden="true">toque para consultar</p>
+      </button>
+
+    </div>
+
+    <!-- Visão revelada -->
+    <div class="oraculo-visao" id="oraVisao" role="status" aria-live="polite">
+      <div class="visao-divisor"></div>
+      <p class="visao-titulo" id="visaoTitulo"></p>
+      <p class="visao-texto"  id="visaoTexto"></p>
+      <p class="visao-nota"   id="visaoNota"></p>
+      <button class="visao-novo" id="visaoNovo">Consultar novamente</button>
+    </div>
+
+  </div>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p>Contos das Três Terras &copy; 2026 · Documentado por Albert Kust</p>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script>
+  (function () {
+
+    const VISOES = {
+      favoravel: [
+        {
+          titulo: 'A Chama Concordou',
+          texto:  'A essência que você trouxe não encontrou resistência. Ela queimou limpa — sem resíduo, sem hesitação. O que você busca não tem obstáculo que a própria chama já não tenha consumido antes.',
+          nota:   '— a chama ardeu verde',
+        },
+        {
+          titulo: 'O Caminho Está Aberto',
+          texto:  'A chama consumiu a pergunta como madeira seca — sem fumaça, sem demora. Isso significa que o que você quer não está escondido. Está esperando.',
+          nota:   '— sete labaredas, todas claras',
+        },
+        {
+          titulo: 'A Essência Não Mente',
+          texto:  'O fogo umbral viu o que estava por trás da sua questão — não a pergunta, mas a intenção. O que encontrou era genuíno. Esse é o único tipo de coisa que a Chama Anciã favorece.',
+          nota:   '— queimou por tempo incomum',
+        },
+        {
+          titulo: 'Presságio Favorável',
+          texto:  'Há uma janela. A chama a viu com clareza — não como esperança, mas como estrutura. Há um momento real onde o que você busca se torna alcançável. Está próximo.',
+          nota:   '— a chama se inclinou para frente',
+        },
+        {
+          titulo: 'O Oráculo Confirma',
+          texto:  'A Chama Anciã não oferece conforto — oferece informação. E o que ela encontrou na essência desta pergunta não continha bloqueio. Avance com os olhos abertos.',
+          nota:   '— a chama ardeu sem vacilação',
+        },
+      ],
+      contrario: [
+        {
+          titulo: 'A Chama Recuou',
+          texto:  'Algo na essência desta pergunta encontrou resistência. A chama não queimou com fluidez — ela tropeçou em algo que ainda não tem forma clara. Não é o momento.',
+          nota:   '— a chama virou escarlate',
+        },
+        {
+          titulo: 'Porta Fechada',
+          texto:  'O oráculo não nega. Ele informa. E o que informou é que o caminho que você contempla está bloqueado por algo que a chama não conseguiu queimar — ainda.',
+          nota:   '— a chama foi breve demais',
+        },
+        {
+          titulo: 'Contra-Indicado',
+          texto:  'A essência voltou carregada. Isso significa que há peso nesse caminho — não impossibilidade, mas resistência real. A chama conhece a diferença entre os dois. Desta vez era a segunda.',
+          nota:   '— a chama respirou fumaça',
+        },
+        {
+          titulo: 'O Oráculo Adverte',
+          texto:  'Não é uma proibição. É uma observação de algo que o fogo umbral viu e que você ainda não. Há algo nesse caminho que não está pronto — pode ser o caminho, pode ser você.',
+          nota:   '— a chama se inclinou para trás',
+        },
+        {
+          titulo: 'A Maré Está Errada',
+          texto:  'A Chama Anciã já viu muitas coisas afundarem porque alguém não esperou o momento certo. O que ela viu desta vez era familiar. Espere.',
+          nota:   '— a chama ardeu baixo e rápido',
+        },
+      ],
+      ambiguo: [
+        {
+          titulo: 'A Chama Hesitou',
+          texto:  'A essência se dividiu ao entrar no fogo. Não é indefinição do oráculo — é reflexo de uma pergunta que ainda contém duas possibilidades igualmente reais. A resposta depende de algo que ainda não aconteceu.',
+          nota:   '— a chama tremeu sem definir cor',
+        },
+        {
+          titulo: 'Dois Caminhos',
+          texto:  'A chama viu uma bifurcação onde só deveria haver uma direção. Isso significa que a resposta para sua questão está em suas próprias mãos — não nas do fogo.',
+          nota:   '— a chama se partiu e reuniu três vezes',
+        },
+        {
+          titulo: 'O Intervalo Persiste',
+          texto:  'Há uma zona de sombra no que você perguntou — não escuridão, mas o espaço entre as coisas. O oráculo vê esse intervalo com clareza. Você precisa decidir o que colocar nele.',
+          nota:   '— a chama não escolheu cor',
+        },
+        {
+          titulo: 'Questão Aberta',
+          texto:  'A Chama Anciã consome essência — não dúvida. E o que você trouxe continha mais dúvida do que intenção. Forme a pergunta com mais clareza e volte.',
+          nota:   '— a chama apagou e reacendeu sozinha',
+        },
+        {
+          titulo: 'O Fogo Vê Dois Fins',
+          texto:  'Nenhuma das possibilidades que a chama encontrou era impossível. Isso é um resultado raro — e incomum para este oráculo. Significa que você tem mais poder sobre o desfecho do que imagina.',
+          nota:   '— a chama ficou imóvel por um momento',
+        },
+      ],
+    };
+
+    const chamaBtn  = document.getElementById('chamaBtn');
+    const chama     = document.getElementById('chama');
+    const ritual    = document.getElementById('ritual');
+    const oraVisao  = document.getElementById('oraVisao');
+    const visaoTit  = document.getElementById('visaoTitulo');
+    const visaoTxt  = document.getElementById('visaoTexto');
+    const visaoNota = document.getElementById('visaoNota');
+    const visaoNovo = document.getElementById('visaoNovo');
+    const ritLabel  = document.getElementById('ritualLabel');
+
+    function rand(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
+
+    function consultar() {
+      chamaBtn.disabled = true;
+
+      // Fase 1: chama surta
+      chama.classList.add('consultando');
+      oraVisao.classList.remove('visivel');
+
+      // Fase 2: determinar resultado (1.4s depois)
+      setTimeout(() => {
+        const r = Math.random();
+        let tipo;
+        if      (r < .44) tipo = 'favoravel';
+        else if (r < .76) tipo = 'contrario';
+        else              tipo = 'ambiguo';
+
+        const visao = rand(VISOES[tipo]);
+
+        // Aplicar cor à chama e ao ritual
+        chama.classList.remove('consultando', 'favoravel', 'contrario', 'ambiguo');
+        ritual.classList.remove('favoravel', 'contrario', 'ambiguo');
+        chama.classList.add(tipo);
+        ritual.classList.add(tipo);
+
+        // Popular visão
+        visaoTit.textContent  = visao.titulo;
+        visaoTit.className    = `visao-titulo visao-titulo--${tipo}`;
+        visaoTxt.textContent  = visao.texto;
+        visaoNota.textContent = visao.nota;
+
+        // Fase 3: revelar visão (0.5s depois)
+        setTimeout(() => {
+          oraVisao.classList.add('visivel');
+          chamaBtn.disabled = false;
+        }, 500);
+
+      }, 1400);
+    }
+
+    function resetar() {
+      oraVisao.classList.remove('visivel');
+      chama.classList.remove('favoravel', 'contrario', 'ambiguo', 'consultando');
+      ritual.classList.remove('favoravel', 'contrario', 'ambiguo');
+    }
+
+    chamaBtn.addEventListener('click', consultar);
+    visaoNovo.addEventListener('click', resetar);
+
+  })();
+  </script>
+</body>
+</html>

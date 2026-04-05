@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jornal Solmara — Bardos & Bruxos</title>
+  <meta name="description" content="O periódico mais lido entre Elenwel e as Ilhas de Kala. Verdades, mistérios e acontecimentos extraordinários.">
+  <meta name="theme-color" content="#2a1208">
+  <meta property="og:type"        content="website">
+  <meta property="og:title"       content="Jornal Solmara">
+  <meta property="og:description" content="Golens apaixonados, vampiros redimidos e casas que mudam de endereço. Notícias das Três Terras.">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Cinzel+Decorative:wght@400;700&family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=UnifrakturMaguntia&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    /* ════════════════════════════════════════════════
+       JORNAL AURILÂNDIA — frente de jornal impresso
+       ════════════════════════════════════════════════ */
+
+    .jornal-outer {
+      background:
+        radial-gradient(ellipse 600px 400px at 20% 30%, rgba(200,170,80,.08) 0%, transparent 70%),
+        radial-gradient(ellipse 400px 500px at 80% 70%, rgba(160,120,40,.06) 0%, transparent 60%),
+        linear-gradient(170deg, #e8d9a8 0%, #dcc880 40%, #c8b060 100%);
+      min-height: 70vh;
+      padding: 2.5rem 1.4rem 5rem;
+    }
+
+    /* ── Masthead ─────────────────────────────── */
+    .jf-masthead {
+      max-width: 900px;
+      margin: 0 auto 0.5rem;
+      text-align: center;
+      border-top: 3px double rgba(30,14,4,0.5);
+      border-bottom: 3px double rgba(30,14,4,0.5);
+      padding: 0.6rem 1rem;
+      position: relative;
+    }
+    .jf-masthead-sup {
+      font-family: var(--font-head);
+      font-size: 0.58rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: rgba(30,14,4,0.5);
+      margin-bottom: 0.3rem;
+    }
+    .jf-masthead-title {
+      font-family: 'UnifrakturMaguntia', 'Cinzel Decorative', serif;
+      font-size: clamp(2.4rem, 7vw, 4.4rem);
+      color: var(--ink);
+      line-height: 1;
+      letter-spacing: 0.02em;
+      text-shadow: 1px 1px 0 rgba(0,0,0,0.15);
+    }
+    .jf-masthead-rule {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      margin: 0.4rem 0;
+      color: rgba(30,14,4,0.35);
+      font-size: 0.7rem;
+    }
+    .jf-masthead-rule::before,
+    .jf-masthead-rule::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: rgba(30,14,4,0.3);
+    }
+    .jf-masthead-meta {
+      display: flex;
+      justify-content: space-between;
+      font-family: var(--font-head);
+      font-size: 0.58rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: rgba(30,14,4,0.55);
+      margin-top: 0.3rem;
+    }
+
+    /* ── Layout de colunas do jornal ─────────────── */
+    .jf-body {
+      max-width: 980px;
+      margin: 1.4rem auto 0;
+    }
+
+    /* Destaque — full width */
+    .jf-featured {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.4rem;
+      border-top: 2px solid rgba(30,14,4,0.3);
+      border-bottom: 1px solid rgba(30,14,4,0.2);
+      padding: 1.2rem 0;
+      margin-bottom: 1.2rem;
+    }
+    @media (max-width: 680px) { .jf-featured { grid-template-columns: 1fr; } }
+
+    .jf-featured-label {
+      font-family: var(--font-head);
+      font-size: 0.56rem;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: var(--red);
+      margin-bottom: 0.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5em;
+    }
+    .jf-featured-label::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--red);
+      opacity: 0.4;
+    }
+    .jf-featured-title {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(1.2rem, 3vw, 1.7rem);
+      line-height: 1.25;
+      color: var(--ink);
+      margin-bottom: 0.7rem;
+      font-weight: 700;
+    }
+    .jf-featured-excerpt {
+      font-family: 'EB Garamond', serif;
+      font-size: 1rem;
+      line-height: 1.8;
+      color: var(--ink-mid);
+      font-style: italic;
+    }
+    .jf-featured-aside {
+      border-left: 2px solid rgba(30,14,4,0.2);
+      padding-left: 1.4rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 0.8rem;
+    }
+    .jf-featured-quote {
+      font-family: 'EB Garamond', serif;
+      font-size: 1.3rem;
+      font-style: italic;
+      line-height: 1.5;
+      color: var(--ink);
+      border-left: 3px solid var(--red);
+      padding-left: 0.9rem;
+    }
+    .jf-featured-btn {
+      align-self: flex-start;
+    }
+
+    /* ── Grade de recortes ───────────────────────── */
+    .jf-clips {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.4rem 1.2rem;
+      align-items: start;
+    }
+    @media (max-width: 760px) { .jf-clips { grid-template-columns: 1fr 1fr; } }
+    @media (max-width: 480px) { .jf-clips { grid-template-columns: 1fr; } }
+
+    /* Divisor de seção */
+    .jf-section-rule {
+      grid-column: 1 / -1;
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+      margin: 0.4rem 0;
+      font-family: var(--font-head);
+      font-size: 0.56rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: rgba(30,14,4,0.45);
+    }
+    .jf-section-rule::before,
+    .jf-section-rule::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: rgba(30,14,4,0.25);
+    }
+
+    /* Recorte individual */
+    .jf-clip {
+      background: linear-gradient(160deg, #f2e8c4 0%, #ead8a8 100%);
+      border: 1px solid rgba(30,14,4,0.12);
+      padding: 1rem 0.95rem 1rem;
+      box-shadow: 2px 3px 10px rgba(0,0,0,0.22);
+      position: relative;
+      transition: transform 0.2s, box-shadow 0.2s, z-index 0s;
+    }
+    .jf-clip:hover {
+      transform: scale(1.03) translateY(-3px) rotate(0deg) !important;
+      box-shadow: 5px 8px 24px rgba(0,0,0,0.38);
+      z-index: 10;
+    }
+
+    /* rotações aleatórias por nth-child */
+    .jf-clip:nth-child(2)  { transform: rotate(0.4deg);  }
+    .jf-clip:nth-child(3)  { transform: rotate(-0.6deg); }
+    .jf-clip:nth-child(5)  { transform: rotate(0.5deg);  }
+    .jf-clip:nth-child(6)  { transform: rotate(-0.3deg); }
+    .jf-clip:nth-child(8)  { transform: rotate(0.7deg);  }
+    .jf-clip:nth-child(10) { transform: rotate(-0.5deg); }
+
+    /* linha de corte no topo */
+    .jf-clip::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 6%; right: 6%;
+      height: 1px;
+      background: repeating-linear-gradient(
+        90deg,
+        rgba(30,14,4,0.18) 0px, rgba(30,14,4,0.18) 4px,
+        transparent 4px, transparent 8px
+      );
+    }
+
+    .jf-clip-cat {
+      font-family: var(--font-head);
+      font-size: 0.54rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--red);
+      margin-bottom: 0.4rem;
+    }
+    .jf-clip-title {
+      font-family: 'Cinzel', serif;
+      font-size: 0.88rem;
+      font-weight: 600;
+      line-height: 1.3;
+      color: var(--ink);
+      margin-bottom: 0.45rem;
+    }
+    .jf-clip-excerpt {
+      font-family: 'EB Garamond', serif;
+      font-size: 0.88rem;
+      line-height: 1.65;
+      color: var(--ink-mid);
+      margin-bottom: 0.6rem;
+    }
+    .jf-clip-link {
+      font-family: var(--font-head);
+      font-size: 0.58rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--red);
+      text-decoration: none;
+      border-bottom: 1px solid rgba(154,46,16,0.3);
+      padding-bottom: 1px;
+      transition: color 0.15s, border-color 0.15s;
+    }
+    .jf-clip-link:hover {
+      color: var(--ink);
+      border-color: var(--ink);
+      text-decoration: none;
+    }
+
+    /* Clip largo (span 2 colunas) */
+    .jf-clip--wide {
+      grid-column: span 2;
+      background: linear-gradient(155deg, #ede0bc 0%, #e4d4a4 100%);
+    }
+    @media (max-width: 760px) { .jf-clip--wide { grid-column: span 1; } }
+  </style>
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="header-corners"></div>
+    <div class="header-corners-bottom"></div>
+    <div class="site-title">Bardos & Bruxos</div>
+    <div class="header-divider"><span>✦</span></div>
+    <div class="site-tagline">Uma terra antiga · Velhos encantamentos · Seres místicos</div>
+  </header>
+
+  <nav class="site-nav">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-link">Início</a>
+      <a href="contos.html" class="nav-link">Sagas &amp; Contos</a>
+      <a href="personagens.html" class="nav-link">Personagens</a>
+      <a href="grimorio.html" class="nav-link">Grimório</a>
+      <a href="jornal.html" class="nav-link active">Jornal</a>
+      <a href="cronologia.html" class="nav-link">Cronologia</a>
+      <a href="lugares.html" class="nav-link">Lugares</a>
+      <a href="taverna.html" class="nav-link">Taverna</a>
+      <a href="correspondencias.html" class="nav-link">Correspondências</a>
+      <a href="bestiario.html" class="nav-link">Bestiário</a>
+      <a href="magias.html" class="nav-link">Magias</a>
+      <a href="oraculo.html" class="nav-link">Oráculo</a>
+      <a href="diario.html" class="nav-link">Diário</a>
+      <a href="biblioteca.html" class="nav-link">Biblioteca</a>
+      <a href="reliquias.html" class="nav-link">Relíquias</a>
+      <a href="faccoes.html" class="nav-link">Facções</a>
+      <a href="procurado.html" class="nav-link">Procurado</a>
+      <a href="sobre.html" class="nav-link">Sobre</a>
+    </div>
+  </nav>
+
+  <div class="jornal-outer">
+
+    <!-- Masthead -->
+    <div class="jf-masthead reveal">
+      <div class="jf-masthead-sup">O Periódico das Três Terras · Arquivo do Explorador Albert Kust</div>
+      <div class="jf-masthead-title">Jornal Solmara</div>
+      <div class="jf-masthead-rule">✦ Verdades, Mistérios e Acontecimentos Extraordinários ✦</div>
+      <div class="jf-masthead-meta">
+        <span>Ano VII · Nº 43</span>
+        <span>Circulação em Elenwel, Boodale e Ilhas de Kala</span>
+        <span>Archivum Kust</span>
+      </div>
+    </div>
+
+    <div class="jf-body">
+
+      <!-- Destaque -->
+      <div class="jf-featured reveal">
+        <div>
+          <div class="jf-featured-label">Destaque · Fenômenos</div>
+          <div class="jf-featured-title">Mulher adquire habilidade extraordinária, mas descobre que ela tem um prazo de validade</div>
+          <div class="jf-featured-excerpt">
+            Moradores de Elenwel relataram que uma costureira do distrito sul desenvolveu a capacidade de
+            ver no escuro com a precisão de uma coruja. O problema, descoberto apenas semanas depois, é que
+            o dom expira como pão velho — e a mulher acorda agora com cegueira temporária de três horas
+            toda manhã.
+          </div>
+        </div>
+        <div class="jf-featured-aside">
+          <div class="jf-featured-quote">
+            "Especialistas em artes arcanas ainda investigam a origem do fenômeno. Nenhum admite
+            publicamente ter uma explicação."
+          </div>
+          <a href="jornal/visao-noturna.html" class="btn btn-primary jf-featured-btn">Ler matéria completa →</a>
+        </div>
+      </div>
+
+      <!-- Grade de recortes -->
+      <div class="jf-clips reveal">
+
+        <div class="jf-section-rule">Alquimia &amp; Polêmica</div>
+
+        <div class="jf-clip jf-clip--wide">
+          <div class="jf-clip-cat">Alquimia · Polêmica</div>
+          <div class="jf-clip-title">A Bebida Mágica do Alquimista: Sucesso ou Desastre?</div>
+          <div class="jf-clip-excerpt">O alquimista Premius Dolt prometeu uma poção que eliminaria a fadiga de qualquer trabalhador. Os resultados do primeiro teste público foram mistos — dependendo de quem você perguntar.</div>
+          <a href="jornal/bebida-magica.html" class="jf-clip-link">Ler matéria →</a>
+        </div>
+
+        <div class="jf-clip">
+          <div class="jf-clip-cat">Vida &amp; Amor</div>
+          <div class="jf-clip-title">O Golem Apaixonado</div>
+          <div class="jf-clip-excerpt">Um golem construído para guardar o celeiro de um fazendeiro recusou-se a trabalhar após se apaixonar pela filha do ferreiro local.</div>
+          <a href="jornal/golem-apaixonado.html" class="jf-clip-link">Ler matéria →</a>
+        </div>
+
+        <div class="jf-section-rule">Ocultismo &amp; Assombração</div>
+
+        <div class="jf-clip">
+          <div class="jf-clip-cat">Ocultismo · Assombração</div>
+          <div class="jf-clip-title">O Espelho Macabro</div>
+          <div class="jf-clip-excerpt">Comerciantes relatam uma criatura que percorre os mercados noturnos em busca de seu próprio reflexo — roubado por um feiticeiro ciumento.</div>
+          <a href="jornal/espelho-macabro.html" class="jf-clip-link">Ler matéria →</a>
+        </div>
+
+        <div class="jf-clip">
+          <div class="jf-clip-cat">Magia · Vaidade</div>
+          <div class="jf-clip-title">O preço dos desejos: o espelho mágico</div>
+          <div class="jf-clip-excerpt">Uma nobreza de Solmara adquiriu um espelho que realizava qualquer desejo — mas cobrava um preço invisível que só se revelava tarde demais.</div>
+          <a href="jornal/espelho-magico.html" class="jf-clip-link">Ler matéria →</a>
+        </div>
+
+        <div class="jf-clip">
+          <div class="jf-clip-cat">Fé · Redenção</div>
+          <div class="jf-clip-title">O Vampiro Redimido</div>
+          <div class="jf-clip-excerpt">Um vampiro de quatrocentos anos converteu-se ao culto dos Três Sóis após se apaixonar por uma devota. Os fiéis estão divididos.</div>
+          <a href="jornal/vampiro-redencao.html" class="jf-clip-link">Ler matéria →</a>
+        </div>
+
+        <div class="jf-section-rule">Mar &amp; Mistério</div>
+
+        <div class="jf-clip">
+          <div class="jf-clip-cat">Mar · Tragédia</div>
+          <div class="jf-clip-title">Marinheiro apaixonado por narval encontra fim trágico</div>
+          <div class="jf-clip-excerpt">Um capitão do Porto Kala declarou amor eterno a uma baleia narval de doze metros. A criatura não retribuiu.</div>
+          <a href="jornal/marinheiro-narval.html" class="jf-clip-link">Ler matéria →</a>
+        </div>
+
+        <div class="jf-clip jf-clip--wide">
+          <div class="jf-clip-cat">Mar · Maldição</div>
+          <div class="jf-clip-title">O Navio Fantasma dos Piratas Amaldiçoados</div>
+          <div class="jf-clip-excerpt">Pescadores das Ilhas de Kala continuam reportando um galeão sem tripulação visível que aparece nas noites sem lua, sempre em direção ao horizonte que não existe nos mapas.</div>
+          <a href="jornal/navio-fantasma.html" class="jf-clip-link">Ler matéria →</a>
+        </div>
+
+        <div class="jf-section-rule">Investigação &amp; Desaparecimentos</div>
+
+        <div class="jf-clip">
+          <div class="jf-clip-cat">Investigação</div>
+          <div class="jf-clip-title">A Residência Ambulante</div>
+          <div class="jf-clip-excerpt">Uma casa foi reportada em sete endereços diferentes no mesmo dia. Um grupo de aventureiros foi contratado para investigar — e desapareceu com ela.</div>
+          <a href="jornal/casa-ambulante.html" class="jf-clip-link">Ler matéria →</a>
+        </div>
+
+        <div class="jf-clip">
+          <div class="jf-clip-cat">Floresta · Desaparecimento</div>
+          <div class="jf-clip-title">Caçadores desaparecem na floresta sem nome</div>
+          <div class="jf-clip-excerpt">Três caçadores experientes sumiram após adentrarem a floresta que ninguém nomeia. Somente seus chapéus foram encontrados, em círculo perfeito.</div>
+          <a href="jornal/cacadores-floresta.html" class="jf-clip-link">Ler matéria →</a>
+        </div>
+
+        <div class="jf-clip">
+          <div class="jf-clip-cat">Nota do Editor</div>
+          <div class="jf-clip-title">Sobre este arquivo</div>
+          <div class="jf-clip-excerpt">"Todo relato aqui publicado foi coletado diretamente de testemunhas, sobreviventes ou de documentos encontrados em locais de difícil acesso."<br><br>— Albert Kust</div>
+        </div>
+
+      </div><!-- /jf-clips -->
+
+    </div><!-- /jf-body -->
+
+  </div><!-- /jornal-outer -->
+
+  <footer class="site-footer">
+    <div class="footer-links">
+      <a href="contos.html">Sagas</a>
+      <a href="personagens.html">Personagens</a>
+      <a href="grimorio.html">Grimório</a>
+      <a href="jornal.html">Jornal</a>
+    </div>
+    <br>
+    <p class="footer-copy">Bardos &amp; Bruxos &middot; Documentado pelo explorador Albert Kust</p>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

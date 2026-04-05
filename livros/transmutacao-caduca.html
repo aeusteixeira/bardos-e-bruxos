@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Princípios da Transmutação Caduca — Biblioteca de Elenwel · Bardos & Bruxos</title>
+  <meta name="description" content="Volume de aparência comum que, lido à luz do dia, apresenta apenas páginas em branco. O texto torna-se legível exclusivamente à luz de vela.">
+  <meta name="theme-color" content="#2a1208">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Princípios da Transmutação Caduca — Biblioteca de Elenwel · Bardos & Bruxos">
+  <meta property="og:description" content="Páginas em branco à luz do dia. Acenda a vela para ler.">
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Cinzel+Decorative:wght@400;700&family=EB+Garamond:ital,wght@0,400;0,500;1,400;1,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="header-corners"></div>
+    <div class="header-corners-bottom"></div>
+    <div class="site-title">Bardos & Bruxos</div>
+    <div class="header-divider"><span>✦</span></div>
+    <div class="site-tagline">Uma terra antiga · Velhos encantamentos · Seres místicos</div>
+  </header>
+
+  <nav class="site-nav">
+    <div class="nav-inner">
+      <a href="../index.html" class="nav-link">Início</a>
+      <a href="../contos.html" class="nav-link">Sagas &amp; Contos</a>
+      <a href="../personagens.html" class="nav-link">Personagens</a>
+      <a href="../grimorio.html" class="nav-link">Grimório</a>
+      <a href="../jornal.html" class="nav-link">Jornal</a>
+      <a href="../cronologia.html" class="nav-link">Cronologia</a>
+      <a href="../lugares.html" class="nav-link">Lugares</a>
+      <a href="../taverna.html" class="nav-link">Taverna</a>
+      <a href="../correspondencias.html" class="nav-link">Correspondências</a>
+      <a href="../bestiario.html" class="nav-link">Bestiário</a>
+      <a href="../magias.html" class="nav-link">Magias</a>
+      <a href="../oraculo.html" class="nav-link">Oráculo</a>
+      <a href="../diario.html" class="nav-link">Diário</a>
+      <a href="../biblioteca.html" class="nav-link active">Biblioteca</a>
+      <a href="../reliquias.html" class="nav-link">Relíquias</a>
+      <a href="../faccoes.html" class="nav-link">Facções</a>
+      <a href="../procurado.html" class="nav-link">Procurado</a>
+    </div>
+  </nav>
+
+  <div class="livro-page-outer">
+
+    <div class="livro-page-cover reveal"
+         style="--book-bg:#e8e0cc;--book-border:rgba(220,210,185,.1);--book-shine:rgba(240,230,200,.04);--book-text:rgba(200,190,170,.07);">
+      <span class="livro-page-bib-num" style="color:rgba(160,150,130,.15);">BIB-102</span>
+      <span class="bib-cat-tag" style="color:rgba(160,150,130,.08);">Arcano · Circulação Restrita</span>
+      <span class="livro-page-ornament" style="color:rgba(180,170,150,.08);text-shadow:none;">✦</span>
+      <h1 class="livro-page-titulo" style="color:rgba(180,170,150,.08);text-shadow:none;">Princípios da Transmutação Caduca</h1>
+      <p class="livro-page-meta" style="color:rgba(150,140,120,.08);">Autor desconhecido · Data desconhecida</p>
+    </div>
+
+    <div class="livro-page-content reveal">
+
+      <div class="livro-intro">
+        Este volume apresenta páginas aparentemente em branco à luz do dia. O mecanismo pelo qual o texto desaparece — ou nunca foi visível — não foi identificado por nenhum dos estudiosos que examinaram o exemplar. Três químicos do Instituto Arcano confirmaram que o papel contém alguma substância além da celulose habitual, mas nenhum conseguiu isolar o composto. Um deles descreveu a sensação de segurar o livro à luz do sol como "segurar algo que não quer ser visto agora."
+
+        O texto torna-se legível exclusivamente à luz de vela. Nenhuma outra fonte de luz — lampião, fogo de lareira, luz arcana artificial — produziu o mesmo efeito. Apenas a chama direta de uma vela simples, de cera comum, sem qualquer preparação especial.
+
+        Nenhum estudioso conseguiu ler o conteúdo sem recorrer à luz de vela.
+
+        <em>— Albert Kust, Arquivista Documentarista · Elenwel, Ano 417</em>
+      </div>
+
+      <button class="livro-candle-toggle" onclick="document.querySelectorAll('.livro-candlelight-text').forEach(el => el.classList.toggle('revealed'))">🕯 Acender a vela</button>
+
+      <div class="livro-candlelight-text">
+
+        <div class="livro-chapter">
+          <h2 class="livro-chapter-title">Prefácio — Por Que Escrevi Com Esta Tinta</h2>
+          <p class="livro-dropcap">Não escrevi com esta tinta por segredo. Escrevi com esta tinta porque o conteúdo deste livro só faz sentido lido à luz de vela — e não apenas metaforicamente. A transmutação caduca é um fenômeno que existe entre estados. Não é permanente. Não é temporário. Está entre os dois, em um espaço que a maioria dos tratados de magia não reconhece porque a maioria dos tratados de magia foi escrita por pessoas que preferem categorias claras a verdades inconfortáveis.</p>
+          <p>Este livro não tem categorias claras. Tem observações. Tem casos. Tem um mecanismo que descrevo com toda a precisão que possuo, sabendo que essa precisão é insuficiente. E tem conclusões que o leitor poderá contestar, mas que o leitor não poderá ignorar — não se chegou até aqui, não se acendeu uma vela para ler páginas que pareciam em branco.</p>
+          <p>Quem está lendo isto à luz de vela já entende, pelo menos intuitivamente, o que é a transmutação caduca. Já sabe que nem tudo que parece vazio está vazio. Já sabe que a visibilidade depende das condições da luz, não apenas do objeto. O restante é detalhe. Mas o detalhe importa.</p>
+          <aside class="livro-margin-note">Li este prefácio três vezes com a vela bamboleando. Na terceira leitura, tive a impressão de que o autor sabia que eu leria. Impressão não é prova. Mas registrei. — A.K.</aside>
+        </div>
+
+        <div class="livro-divider">── ✦ ──</div>
+
+        <div class="livro-chapter">
+          <h2 class="livro-chapter-title">Capítulo I — O Que Caduca</h2>
+          <p class="livro-dropcap">A transmutação comum é aquela que todo estudante de magia aprende nos primeiros anos: uma coisa se transforma em outra coisa, e essa outra coisa permanece. O metal vira ouro e continua ouro. A ferida fecha e continua fechada. O dom é concedido e permanece concedido. A transformação pode ter custo, pode ter requisitos, pode ter limitações de escopo — mas não tem limitações de tempo. O que foi transformado permanece transformado.</p>
+          <p>A transmutação caduca é diferente em um ponto preciso: a transformação tem prazo de validade. Mas — e este é o ponto central que toda a literatura anterior ignorou — ela não retorna ao estado original. Retorna a um estado modificado. Um estado que não é o que era antes da transformação, mas também não é o resultado da transformação. É uma terceira coisa que não existia antes do processo.</p>
+          <p>Exemplifico: suponha que um dom de visão noturna seja concedido por transmutação caduca. O indivíduo passa a enxergar no escuro. Com o tempo — semanas, meses, anos, dependendo da intensidade do encantamento original — o dom começa a enfraquecer. Mas não desaparece uniformemente. Primeiro afeta apenas certas horas da noite. Depois, certas condições de escuridão. O indivíduo descobre que ainda enxerga no escuro, mas apenas em determinadas circunstâncias que não consegue prever com precisão. O dom não acabou. Ficou instável.</p>
+          <aside class="livro-margin-note">A visão noturna. O Jornal Solmara publicou um artigo sobre uma mulher que adquiriu exatamente este dom — com prazo de validade. Documentei na época. Não sabia que havia um tratado sobre isso. — A.K.</aside>
+          <p>Este estado instável é o resultado da transmutação caduca: não o original, não o transformado, mas uma versão fragmentada do transformado que coexiste de maneira irregular com o original. O indivíduo não voltou a não enxergar no escuro. Passou a enxergar às vezes no escuro, sob condições que mudam.</p>
+          <p>Isso é o que caduca. Não o dom. A estabilidade do dom.</p>
+        </div>
+
+        <div class="livro-divider">── ✦ ──</div>
+
+        <div class="livro-chapter">
+          <h2 class="livro-chapter-title">Capítulo II — Exemplos Observados</h2>
+          <p class="livro-dropcap">Reúno aqui oito casos que observei diretamente ou que me foram relatados por fontes que considero confiáveis. Os nomes foram omitidos por razões que qualquer leitor compreenderá após ler os casos.</p>
+
+          <p><strong>Caso I — A Visão Noturna.</strong> Uma mulher das Ilhas de Kala relatou ter recebido o dom de enxergar no escuro após uma cerimônia que ela descreve apenas como "algo que aconteceu no porto." O dom funcionou plenamente por aproximadamente dezoito meses. A partir do décimo nono mês, começou a falhar em horários específicos — primeiro apenas após a meia-noite, depois gradualmente em janelas maiores. Quando a entrevistei, ela ainda enxergava no escuro entre o pôr do sol e as duas horas da manhã, mas depois disso a visão voltava ao normal humano. Ela não sabia explicar por que. O dom não tinha terminado. Tinha adquirido horário de funcionamento.</p>
+
+          <aside class="livro-margin-note">Reconheço este caso. É a mesma mulher do artigo do Jornal. O autor deste livro a entrevistou antes de mim, ou depois — não sei a data deste texto. — A.K.</aside>
+
+          <p><strong>Caso II — A Memória Ampliada.</strong> Um arquivista (não darei mais detalhes para preservar a privacidade) recebeu, por meio não especificado, uma capacidade de retenção de memória muito superior à normal. Durante dois anos, conseguia recordar qualquer texto que houvesse lido com precisão absoluta. No terceiro ano, a capacidade começou a falhar para textos lidos sob luz artificial. No quarto ano, falhava também para textos lidos em determinados idiomas. No quinto ano, funcionava apenas para textos manuscritos em papel de certa textura. O arquivista desenvolveu um sistema elaborado de transcrição à mão, em papel específico, para preservar o que restava do dom. Chamou este sistema de "negociação com o decaimento."</p>
+
+          <p><strong>Caso III — A Força Aumentada.</strong> Um pescador das costas do sul relatou ter carregado, durante três anos, o dobro do peso que conseguiria normalmente. A força não desapareceu — ficou disponível apenas sob água salgada. O pescador passou a trabalhar sempre com os braços molhados. Quando perguntado se se incomodava com isso, respondeu: "Me incomodaria mais não ter a força nenhuma."</p>
+
+          <p><strong>Caso IV — A Cura Acelerada.</strong> Este é o caso mais perturbador que documentei. Uma criança nasceu com capacidade de curar ferimentos próprios em uma fração do tempo normal. Aos doze anos, a capacidade começou a cair: primeiro os cortes levavam dois dias em vez de horas, depois uma semana. O médico da família observou que a pele da criança, nas regiões onde havia cicatrizes de ferimentos curados pela capacidade original, estava desenvolvendo uma textura diferente — não doentia, mas diferente. Como se o corpo estivesse registrando, na própria pele, a história do que tinha sido capaz de fazer. O médico me escreveu: "É como se o corpo soubesse que perdeu algo e estivesse fazendo anotações."</p>
+
+          <aside class="livro-margin-note">Este caso me perturbou o suficiente para que eu colocasse a vela longe do papel antes de continuar a leitura. — A.K.</aside>
+
+          <p>Os casos restantes seguem padrões similares: o dom não termina completamente, mas fragmenta-se em condições cada vez mais específicas e imprevisíveis. Em todos os casos, o estado resultante é mais complexo do que o estado original e mais complexo do que o estado transformado. A transmutação caduca não simplifica — complica.</p>
+        </div>
+
+        <div class="livro-divider">── ✦ ──</div>
+
+        <div class="livro-chapter">
+          <h2 class="livro-chapter-title">Capítulo III — O Mecanismo</h2>
+          <p class="livro-dropcap">Há uma frase que escrevi em diversas versões ao longo dos anos em que pesquisei este fenômeno, e que nunca encontrou formulação melhor do que a seguinte: o custo da transformação não é pago no momento da mudança. É cobrado em prestações, no futuro, em intervalos irregulares.</p>
+          <p>A transmutação comum cobra seu custo no momento do encantamento — em energia, em material, em tempo do mago, em qualquer moeda que o sistema arcano exija. A transformação acontece e o custo está quitado. O que foi feito está feito.</p>
+          <p>A transmutação caduca adia o custo. A transformação acontece com um custo inicial menor — ou às vezes com custo zero aparente, o que deveria ser a primeira indicação de que algo está errado. Mas o custo total é o mesmo, ou maior. Ele simplesmente não é cobrado agora. É cobrado depois, em parcelas, com juros que nenhum contrato especificou porque nenhum contrato foi assinado.</p>
+          <aside class="livro-margin-note">Parcelas. Com juros. O autor usa uma metáfora econômica para descrever magia. Ou usa uma metáfora mágica para descrever economia. Não tenho certeza qual das duas é a real. — A.K.</aside>
+          <p>O mecanismo específico pelo qual o custo é cobrado varia de acordo com o tipo de transformação e com características do indivíduo transformado que não consigo listar de forma exaustiva — há muitas variáveis. O que posso dizer com confiança é que o cobrante não anuncia quando virá. O dom começa a ceder em momentos aparentemente arbitrários. Depois, com o tempo, o estudioso cuidadoso consegue identificar padrões — horários, condições, contextos. Os padrões existem. Mas descobri-los exige que a pessoa preste atenção ao próprio decaimento, o que é uma exigência que muitos consideram insuportável.</p>
+          <p>Uma última observação sobre o mecanismo: a transmutação caduca parece ser mais frequente em transformações que ocorrem sem o conhecimento pleno do transformado. Não estou dizendo que é causada pela ignorância. Estou dizendo que há correlação. O que essa correlação significa — se é que significa algo — não sei responder.</p>
+        </div>
+
+        <div class="livro-divider">── ✦ ──</div>
+
+        <div class="livro-chapter">
+          <h2 class="livro-chapter-title">Capítulo IV — Implicações Éticas</h2>
+          <p class="livro-dropcap">Se alguém recebe um dom por transmutação caduca — um dom que parecerá permanente por meses ou anos antes de começar a cair — e esse alguém não sabe que o dom é caduco, está agindo de boa-fé quando cobra por serviços baseados nele? A questão parece simples até o momento em que alguém tenta respondê-la.</p>
+          <p>A visão noturna que começa a falhar após a meia-noite — se a mulher das Ilhas de Kala cobrava por serviços de navegação noturna, era desonesta? Ela não sabia que o dom falharia. E quando começou a falhar, comunicou aos clientes? Deveria ter comunicado? E se a falha foi gradual o suficiente para que ela própria não percebesse de imediato?</p>
+          <p>O arquivista com a memória ampliada que começou a falhar para textos sob luz artificial — quando devia informar seus empregadores? No primeiro sinal de falha? Após confirmar o padrão? Apenas quando a falha comprometesse diretamente o trabalho? A resposta muda dependendo de quem pergunta.</p>
+          <aside class="livro-margin-note">Tenho a impressão de que o autor viveu ao menos um destes casos na primeira pessoa. A precisão emocional desta seção não combina com o distanciamento acadêmico do resto do livro. — A.K.</aside>
+          <p>Não resolvo estas questões. Não porque não tenha opiniões — tenho, e elas são firmes — mas porque resolver questões éticas em um tratado técnico é uma forma de contrabandear conclusões sem submetê-las ao escrutínio que merecem. O que faço é colocar as perguntas com a precisão que posso.</p>
+          <p>Uma pergunta que coloco com particular cuidado: quem conferiu o dom tem responsabilidade pelo decaimento? Se alguém concede a outro um dom por transmutação caduca — sabendo ou sem saber que é caduca — e esse dom depois fragmenta a vida da pessoa de maneiras que ela não poderia ter previsto, há débito? Há reparação?</p>
+          <p>Deixo sem resposta. Mas não deixo sem registro.</p>
+        </div>
+
+        <div class="livro-divider">── ✦ ──</div>
+
+        <div class="livro-chapter">
+          <h2 class="livro-chapter-title">Conclusão</h2>
+          <p class="livro-dropcap">Se você está lendo isto à luz de vela, você entende. Não completamente — ninguém entende completamente — mas o suficiente. Você sabe que nem tudo que parece permanente é. Você sabe que o custo pode vir depois, em parcelas, em condições que você não escolheu. Você sabe que o estado após o decaimento não é o estado anterior ao dom — é uma terceira coisa que não tem nome ainda, que você provavelmente está tentando nomear enquanto vive dentro dela.</p>
+          <p>E você sabe que às vezes o que parece vazio contém tudo.</p>
+          <p>As páginas deste livro parecem em branco à luz do dia. Não estão. Estão esperando as condições certas para serem lidas. Isso não é metáfora — é literalmente verdade sobre este exemplar específico, sobre este papel, sobre esta tinta que escrevi com minhas próprias mãos e que só revela o que escrevi quando a luz é a certa.</p>
+          <aside class="livro-margin-note">Eu apaguei a vela ao terminar de ler. O livro voltou a parecer em branco. Ficou ali na mesa, inocente, sem revelar nada. Eu sabia o que estava escrito nele e ele não se importava com isso. — A.K.</aside>
+          <p>O que é a transmutação caduca, no fundo? É a prova de que o tempo faz parte de toda transformação, mesmo quando ninguém o declarou. É a descoberta de que o dom e o decaimento do dom são o mesmo processo visto de momentos diferentes. É a compreensão de que o estado instável — o estado entre o dom pleno e a ausência do dom — não é um erro. É o resultado. Era sempre o resultado. Só não estava visível ainda.</p>
+          <p>Se você chegou até aqui, acendeu uma vela para ler páginas que pareciam em branco. Isso é, em si mesmo, uma prática da transmutação caduca: criar as condições para que algo apareça, sabendo que quando as condições mudam, o algo some de novo — mas não sem ter deixado rastro. Você leu. Isso não se desfaz.</p>
+          <p style="text-align:center;margin-top:2rem;font-style:italic;letter-spacing:.05em;">Fim</p>
+        </div>
+
+      </div><!-- /livro-candlelight-text -->
+
+      <div class="livro-page-footer">
+        <a href="../biblioteca.html" class="livro-back-link">← Voltar à Biblioteca de Elenwel</a>
+      </div>
+
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="footer-links">
+      <a href="../biblioteca.html">Biblioteca</a>
+      <a href="../grimorio.html">Grimório</a>
+      <a href="../jornal.html">Jornal</a>
+    </div>
+    <br>
+    <p class="footer-copy">Bardos &amp; Bruxos &middot; Documentado pelo explorador Albert Kust</p>
+  </footer>
+
+  <script src="../js/main.js"></script>
+</body>
+</html>

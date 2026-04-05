@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bardos & Bruxos</title>
+  <meta name="description"
+    content="Um universo de fantasia original com sagas, personagens e um grimório de objetos mágicos, documentado pelo explorador Albert Kust.">
+  <meta name="theme-color" content="#2a1208">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Bardos & Bruxos">
+  <meta property="og:description"
+    content="Sagas, personagens e mistérios de um universo de fantasia original. Entre, se não tiver medo do que pode encontrar.">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Cinzel+Decorative:wght@400;700&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+  <!-- ══ BANNER ══ -->
+  <header class="site-header">
+    <div class="header-corners"></div>
+    <div class="header-corners-bottom"></div>
+    <div class="site-title">Bardos & Bruxos</div>
+    <div class="header-divider"><span>✦</span></div>
+    <div class="site-tagline">Uma terra antiga · Velhos encantamentos · Seres místicos</div>
+  </header>
+
+  <!-- ══ NAV ══ -->
+  <nav class="site-nav">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-link active">Início</a>
+      <a href="contos.html" class="nav-link">Sagas &amp; Contos</a>
+      <a href="personagens.html" class="nav-link">Personagens</a>
+      <a href="grimorio.html" class="nav-link">Grimório</a>
+      <a href="jornal.html" class="nav-link">Jornal</a>
+      <a href="cronologia.html" class="nav-link">Cronologia</a>
+      <a href="lugares.html" class="nav-link">Lugares</a>
+      <a href="taverna.html" class="nav-link">Taverna</a>
+      <a href="correspondencias.html" class="nav-link">Correspondências</a>
+      <a href="bestiario.html" class="nav-link">Bestiário</a>
+      <a href="magias.html" class="nav-link">Magias</a>
+      <a href="oraculo.html" class="nav-link">Oráculo</a>
+      <a href="diario.html" class="nav-link">Diário</a>
+      <a href="biblioteca.html" class="nav-link">Biblioteca</a>
+      <a href="reliquias.html" class="nav-link">Relíquias</a>
+      <a href="faccoes.html" class="nav-link">Facções</a>
+      <a href="procurado.html" class="nav-link">Procurado</a>
+      <a href="sobre.html" class="nav-link">Sobre</a>
+    </div>
+  </nav>
+
+  <!-- ══ CONTEÚDO ══ -->
+  <div class="page-wrap">
+    <div class="page-layout">
+
+      <!-- ── COLUNA PRINCIPAL ── -->
+      <main>
+
+        <!-- Último conto -->
+        <div class="box reveal">
+          <div class="box-header">
+            <span class="box-title">Última Atualização</span>
+            <span class="badge badge-new">Novo</span>
+          </div>
+          <div class="box-body">
+            <div class="featured-post">
+              <div class="fp-tags">
+                <span class="tag">Saga de Athos</span>
+                <span class="tag">Capítulo III</span>
+              </div>
+              <h3>No Olho do Furacão</h3>
+              <p>
+                Entre roubos a trens de circo, fugas pelo deserto e a beira de um penhasco iluminado pela lua,
+                Athos descobre que o amor aparece sem avisar — como as pedras do Grand Canyon esculpidas
+                pela força de um rio que não para.
+              </p>
+            </div>
+            <a href="contos.html" class="btn btn-primary">Ler agora</a>
+          </div>
+        </div>
+
+        <!-- Mapa -->
+        <div class="box reveal">
+          <div class="box-header">
+            <span class="box-title">Mapa das Três Terras</span>
+          </div>
+          <div class="box-body" style="padding:0;">
+            <div class="map-box" style="position:relative;">
+              <svg class="map-svg" viewBox="0 0 600 400" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                  <!-- Texturas do mar -->
+                  <pattern id="seaWaves" width="44" height="18" patternUnits="userSpaceOnUse">
+                    <path d="M0 9 Q11 4,22 9 Q33 14,44 9" fill="none" stroke="rgba(30,60,105,0.18)"
+                      stroke-width="0.7" />
+                  </pattern>
+                  <pattern id="seaHatch" width="9" height="9" patternUnits="userSpaceOnUse"
+                    patternTransform="rotate(30)">
+                    <line x1="0" y1="0" x2="0" y2="9" stroke="rgba(30,60,110,0.09)" stroke-width="0.9" />
+                  </pattern>
+                  <radialGradient id="seaDepth" cx="50%" cy="50%" r="72%">
+                    <stop offset="0%" stop-color="rgba(110,155,190,0)" />
+                    <stop offset="100%" stop-color="rgba(35,65,110,0.22)" />
+                  </radialGradient>
+                  <!-- Gradientes dos territórios -->
+                  <linearGradient id="aurGrad" x1="25%" y1="0%" x2="75%" y2="100%">
+                    <stop offset="0%" stop-color="#cebb72" />
+                    <stop offset="55%" stop-color="#bdaa5e" />
+                    <stop offset="100%" stop-color="#b09848" />
+                  </linearGradient>
+                  <linearGradient id="sombGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#587a40" />
+                    <stop offset="100%" stop-color="#3e5a28" />
+                  </linearGradient>
+                  <linearGradient id="kalaGrad" x1="0%" y1="20%" x2="100%" y2="80%">
+                    <stop offset="0%" stop-color="#c4aa5a" />
+                    <stop offset="100%" stop-color="#ac9444" />
+                  </linearGradient>
+                  <!-- Símbolos reutilizáveis -->
+                  <symbol id="mtn" viewBox="0 0 16 12">
+                    <path d="M8,1 L15,11 L1,11 Z" fill="none" stroke="#3a2810" stroke-width="0.9"
+                      stroke-linejoin="round" />
+                    <path d="M8,1 L11.5,6 L8,4.5 L4.5,6 Z" fill="rgba(255,250,230,0.45)" />
+                  </symbol>
+                  <symbol id="mtn-sm" viewBox="0 0 12 9">
+                    <path d="M6,0.5 L11.5,8.5 L0.5,8.5 Z" fill="none" stroke="#3a2810" stroke-width="0.8"
+                      stroke-linejoin="round" />
+                  </symbol>
+                  <symbol id="tree" viewBox="0 0 10 13">
+                    <ellipse cx="5" cy="5" rx="4.2" ry="5" fill="#3a5820" opacity="0.78" />
+                    <ellipse cx="5" cy="3.5" rx="3" ry="3.5" fill="#4a6830" opacity="0.60" />
+                    <rect x="4.2" y="9" width="1.6" height="3.5" fill="#2a3818" opacity="0.65" />
+                  </symbol>
+                </defs>
+
+                <!-- === MAR === -->
+                <rect width="600" height="400" fill="#8aafc2" />
+                <rect width="600" height="400" fill="url(#seaHatch)" />
+                <rect width="600" height="400" fill="url(#seaWaves)" opacity="0.85" />
+                <rect width="600" height="400" fill="url(#seaDepth)" />
+
+                <!-- Rótulos do mar -->
+                <text class="sea-label" x="208" y="356" text-anchor="middle" transform="rotate(-5,208,356)">Mar das
+                  Sombras</text>
+                <text class="sea-label" x="528" y="212" text-anchor="middle" transform="rotate(9,528,212)">Oceano de
+                  Kala</text>
+                <text class="sea-label" x="176" y="385" text-anchor="middle" font-size="6.5" opacity="0.45"
+                  font-style="italic">Hic svnt dracones</text>
+
+                <!-- === AURILÂNDIA === -->
+                <g class="territory" id="territory-aurilandia" data-name="Solmara"
+                  data-href="contos.html?terra=aurilandia">
+                  <!-- Sombra de profundidade costeira -->
+                  <path fill="#9a8638" opacity="0.30" transform="translate(3,4)"
+                    d="M 270,45 L 278,33 L 290,25 L 306,18 L 323,15 L 340,14 L 357,15 L 371,13 L 385,18 L 399,26 L 411,37 L 421,50 L 429,64 L 435,80 L 439,97 L 440,114 L 437,130 L 442,142 L 444,157 L 441,170 L 435,182 L 426,194 L 414,202 L 399,207 L 383,206 L 367,207 L 354,212 L 339,209 L 325,202 L 313,194 L 303,184 L 293,174 L 284,162 L 278,150 L 272,137 L 266,122 L 262,106 L 260,90 L 262,74 L 266,60 L 270,45 Z" />
+                  <!-- Continente principal -->
+                  <path class="territory-land" fill="url(#aurGrad)"
+                    d="M 270,45 L 278,33 L 290,25 L 306,18 L 323,15 L 340,14 L 357,15 L 371,13 L 385,18 L 399,26 L 411,37 L 421,50 L 429,64 L 435,80 L 439,97 L 440,114 L 437,130 L 442,142 L 444,157 L 441,170 L 435,182 L 426,194 L 414,202 L 399,207 L 383,206 L 367,207 L 354,212 L 339,209 L 325,202 L 313,194 L 303,184 L 293,174 L 284,162 L 278,150 L 272,137 L 266,122 L 262,106 L 260,90 L 262,74 L 266,60 L 270,45 Z" />
+                  <!-- Contorno a tinta -->
+                  <path fill="none" stroke="#2a1808" stroke-width="1.4" stroke-linejoin="round"
+                    d="M 270,45 L 278,33 L 290,25 L 306,18 L 323,15 L 340,14 L 357,15 L 371,13 L 385,18 L 399,26 L 411,37 L 421,50 L 429,64 L 435,80 L 439,97 L 440,114 L 437,130 L 442,142 L 444,157 L 441,170 L 435,182 L 426,194 L 414,202 L 399,207 L 383,206 L 367,207 L 354,212 L 339,209 L 325,202 L 313,194 L 303,184 L 293,174 L 284,162 L 278,150 L 272,137 L 266,122 L 262,106 L 260,90 L 262,74 L 266,60 L 270,45 Z" />
+                  <!-- Hachura costeira interna (profundidade) -->
+                  <path fill="none" stroke="#7a6030" stroke-width="0.45" stroke-dasharray="2,2.5" opacity="0.35"
+                    d="M 275,50 L 283,38 L 294,30 L 308,23 L 324,20 L 340,19 L 356,20 L 369,18 L 382,23 L 395,31 L 406,42 L 415,55 L 422,69 L 427,84 L 431,100 L 432,116 L 429,132 L 433,143 L 435,158 L 432,170" />
+                  <!-- Montanhas (nordeste) -->
+                  <use href="#mtn" x="388" y="42" width="20" height="14" />
+                  <use href="#mtn-sm" x="404" y="49" width="16" height="12" />
+                  <use href="#mtn" x="374" y="50" width="18" height="13" />
+                  <use href="#mtn-sm" x="415" y="57" width="14" height="10" />
+                  <use href="#mtn" x="400" y="65" width="18" height="13" />
+                  <use href="#mtn-sm" x="418" y="73" width="14" height="10" />
+                  <use href="#mtn-sm" x="426" y="88" width="13" height="9" />
+                  <!-- Planícies (linhas horizontais suaves) -->
+                  <path fill="none" stroke="#8a7040" stroke-width="0.28" opacity="0.20"
+                    d="M 282,62 L 368,62 M 280,74 L 370,74 M 279,86 L 368,86 M 280,98 L 366,98" />
+                  <!-- Estrada entre cidades -->
+                  <path fill="none" stroke="#6a4820" stroke-width="1" stroke-dasharray="3,3" opacity="0.60"
+                    d="M 360,110 Q 340,138 305,167" />
+                  <!-- Cidade: Elenwel (capital) -->
+                  <rect x="355" y="101" width="9" height="9" rx="1" fill="#c49020" stroke="#2a1808"
+                    stroke-width="0.8" />
+                  <circle cx="360" cy="106" r="5.5" class="city-dot" />
+                  <text x="370" y="104" class="city-label">Elenwel</text>
+                  <!-- Cidade: Ellith -->
+                  <circle cx="304" cy="168" r="3.2" class="city-dot" />
+                  <text x="311" y="166" class="city-label" font-size="7.5">Ellith</text>
+                  <!-- Nome do território -->
+                  <text x="348" y="72" class="territory-label" text-anchor="middle">Solmara</text>
+                </g>
+
+                <!-- === TERRA DAS SOMBRAS === -->
+                <g class="territory" id="territory-sombras" data-name="Terra das Sombras"
+                  data-href="contos.html?terra=sombras">
+                  <!-- Sombra -->
+                  <path fill="#243818" opacity="0.28" transform="translate(3,4)"
+                    d="M 42,165 L 50,152 L 62,140 L 76,130 L 92,122 L 110,118 L 128,120 L 145,118 L 160,120 L 174,128 L 186,138 L 195,150 L 202,164 L 207,180 L 210,197 L 212,215 L 212,233 L 211,251 L 208,268 L 203,284 L 196,299 L 187,312 L 175,323 L 162,332 L 148,339 L 133,343 L 118,341 L 103,336 L 89,328 L 76,318 L 64,305 L 54,291 L 46,276 L 40,260 L 38,244 L 38,228 L 40,212 L 42,195 L 42,178 L 42,165 Z" />
+                  <!-- Continente -->
+                  <path class="territory-land" fill="url(#sombGrad)"
+                    d="M 42,165 L 50,152 L 62,140 L 76,130 L 92,122 L 110,118 L 128,120 L 145,118 L 160,120 L 174,128 L 186,138 L 195,150 L 202,164 L 207,180 L 210,197 L 212,215 L 212,233 L 211,251 L 208,268 L 203,284 L 196,299 L 187,312 L 175,323 L 162,332 L 148,339 L 133,343 L 118,341 L 103,336 L 89,328 L 76,318 L 64,305 L 54,291 L 46,276 L 40,260 L 38,244 L 38,228 L 40,212 L 42,195 L 42,178 L 42,165 Z" />
+                  <path fill="none" stroke="#1a1008" stroke-width="1.4" stroke-linejoin="round"
+                    d="M 42,165 L 50,152 L 62,140 L 76,130 L 92,122 L 110,118 L 128,120 L 145,118 L 160,120 L 174,128 L 186,138 L 195,150 L 202,164 L 207,180 L 210,197 L 212,215 L 212,233 L 211,251 L 208,268 L 203,284 L 196,299 L 187,312 L 175,323 L 162,332 L 148,339 L 133,343 L 118,341 L 103,336 L 89,328 L 76,318 L 64,305 L 54,291 L 46,276 L 40,260 L 38,244 L 38,228 L 40,212 L 42,195 L 42,178 L 42,165 Z" />
+                  <!-- Rio (desce pelo vale central) -->
+                  <path fill="none" stroke="#4a6a88" stroke-width="1.3" opacity="0.55"
+                    d="M 155,126 C 152,152 148,178 145,204 C 142,230 140,256 138,278 C 135,298 128,318 118,332" />
+                  <!-- Floresta densa -->
+                  <use href="#tree" x="56" y="174" width="13" height="15" />
+                  <use href="#tree" x="67" y="169" width="12" height="14" />
+                  <use href="#tree" x="78" y="176" width="13" height="15" />
+                  <use href="#tree" x="88" y="170" width="11" height="13" />
+                  <use href="#tree" x="55" y="187" width="12" height="14" />
+                  <use href="#tree" x="67" y="184" width="13" height="15" />
+                  <use href="#tree" x="79" y="189" width="11" height="13" />
+                  <use href="#tree" x="91" y="181" width="12" height="14" />
+                  <use href="#tree" x="61" y="200" width="12" height="14" />
+                  <use href="#tree" x="73" y="198" width="13" height="15" />
+                  <use href="#tree" x="85" y="204" width="11" height="13" />
+                  <use href="#tree" x="97" y="195" width="12" height="14" />
+                  <use href="#tree" x="107" y="200" width="11" height="13" />
+                  <use href="#tree" x="57" y="216" width="13" height="15" />
+                  <use href="#tree" x="69" y="213" width="11" height="13" />
+                  <use href="#tree" x="81" y="218" width="12" height="14" />
+                  <use href="#tree" x="93" y="210" width="11" height="13" />
+                  <use href="#tree" x="105" y="216" width="12" height="14" />
+                  <use href="#tree" x="67" y="230" width="12" height="14" />
+                  <use href="#tree" x="79" y="234" width="13" height="15" />
+                  <use href="#tree" x="91" y="226" width="11" height="13" />
+                  <use href="#tree" x="103" y="233" width="12" height="14" />
+                  <use href="#tree" x="115" y="226" width="11" height="13" />
+                  <use href="#tree" x="127" y="232" width="12" height="14" />
+                  <use href="#tree" x="165" y="265" width="11" height="13" />
+                  <use href="#tree" x="175" y="258" width="12" height="14" />
+                  <use href="#tree" x="185" y="268" width="11" height="13" />
+                  <use href="#tree" x="178" y="281" width="11" height="13" />
+                  <use href="#tree" x="166" y="291" width="12" height="14" />
+                  <!-- Montanhas na borda leste (fronteira com mar) -->
+                  <use href="#mtn" x="184" y="127" width="18" height="13" />
+                  <use href="#mtn-sm" x="196" y="133" width="14" height="10" />
+                  <use href="#mtn" x="172" y="121" width="16" height="12" />
+                  <!-- Estrada de Boodale -->
+                  <path fill="none" stroke="#4a3818" stroke-width="0.9" stroke-dasharray="2.5,3" opacity="0.55"
+                    d="M 148,235 Q 132,262 115,292" />
+                  <!-- Cidade: Boodale -->
+                  <circle cx="148" cy="235" r="4.5" class="city-dot" />
+                  <text x="158" y="233" class="city-label">Boodale</text>
+                  <!-- Nome do território -->
+                  <text x="120" y="175" class="territory-label" text-anchor="middle" font-size="9">Terra das</text>
+                  <text x="120" y="188" class="territory-label" text-anchor="middle" font-size="9">Sombras</text>
+                </g>
+
+                <!-- === ILHAS DE KALA === -->
+                <g class="territory" id="territory-kala" data-name="Ilhas de Kala" data-href="contos.html?terra=kala">
+                  <!-- Ilha principal — sombra -->
+                  <path fill="#7a6828" opacity="0.28" transform="translate(3,4)"
+                    d="M 388,272 L 396,258 L 408,249 L 422,244 L 438,242 L 455,242 L 470,246 L 483,254 L 494,265 L 503,278 L 509,294 L 512,310 L 511,326 L 507,341 L 499,353 L 488,362 L 476,369 L 463,373 L 450,373 L 437,370 L 425,363 L 415,353 L 408,341 L 403,328 L 399,314 L 394,300 L 390,286 L 388,272 Z" />
+                  <!-- Ilha principal -->
+                  <path class="territory-land" fill="url(#kalaGrad)"
+                    d="M 388,272 L 396,258 L 408,249 L 422,244 L 438,242 L 455,242 L 470,246 L 483,254 L 494,265 L 503,278 L 509,294 L 512,310 L 511,326 L 507,341 L 499,353 L 488,362 L 476,369 L 463,373 L 450,373 L 437,370 L 425,363 L 415,353 L 408,341 L 403,328 L 399,314 L 394,300 L 390,286 L 388,272 Z" />
+                  <path fill="none" stroke="#2a1808" stroke-width="1.3" stroke-linejoin="round"
+                    d="M 388,272 L 396,258 L 408,249 L 422,244 L 438,242 L 455,242 L 470,246 L 483,254 L 494,265 L 503,278 L 509,294 L 512,310 L 511,326 L 507,341 L 499,353 L 488,362 L 476,369 L 463,373 L 450,373 L 437,370 L 425,363 L 415,353 L 408,341 L 403,328 L 399,314 L 394,300 L 390,286 L 388,272 Z" />
+                  <!-- Faixa de praia (costa norte da ilha) -->
+                  <path fill="none" stroke="#d4bc6a" stroke-width="3.5" opacity="0.28"
+                    d="M 392,278 L 400,264 L 412,255 L 426,250 L 442,248 L 457,248 L 470,252 L 481,260 L 491,271 L 499,284" />
+                  <!-- Segunda ilha — sombra -->
+                  <path fill="#7a6828" opacity="0.25" transform="translate(2,3)"
+                    d="M 473,360 L 480,350 L 491,346 L 503,348 L 511,357 L 515,369 L 511,380 L 503,387 L 493,390 L 483,388 L 475,381 L 471,371 L 473,360 Z" />
+                  <!-- Segunda ilha -->
+                  <path class="territory-land" fill="url(#kalaGrad)"
+                    d="M 473,360 L 480,350 L 491,346 L 503,348 L 511,357 L 515,369 L 511,380 L 503,387 L 493,390 L 483,388 L 475,381 L 471,371 L 473,360 Z" />
+                  <path fill="none" stroke="#2a1808" stroke-width="1.1" stroke-linejoin="round"
+                    d="M 473,360 L 480,350 L 491,346 L 503,348 L 511,357 L 515,369 L 511,380 L 503,387 L 493,390 L 483,388 L 475,381 L 471,371 L 473,360 Z" />
+                  <!-- Ilhotas dispersas -->
+                  <ellipse cx="400" cy="248" rx="9" ry="5.5" fill="#b89848" stroke="#2a1808" stroke-width="0.9"
+                    transform="rotate(-12,400,248)" />
+                  <ellipse cx="542" cy="335" rx="7" ry="4.5" fill="#b89848" stroke="#2a1808" stroke-width="0.8"
+                    transform="rotate(18,542,335)" />
+                  <ellipse cx="562" cy="362" rx="5" ry="3.5" fill="#b89848" stroke="#2a1808" stroke-width="0.7"
+                    transform="rotate(-5,562,362)" />
+                  <!-- Cidade: Porto Kala -->
+                  <circle cx="460" cy="312" r="4.5" class="city-dot" />
+                  <text x="470" y="310" class="city-label">Porto Kala</text>
+                  <!-- Nome do território -->
+                  <text x="455" y="278" class="territory-label" text-anchor="middle" font-size="9">Ilhas de Kala</text>
+                </g>
+
+                <!-- === ROTAS MARÍTIMAS (tracejado) === -->
+                <path fill="none" stroke="#2a4868" stroke-width="1.1" stroke-dasharray="5,6" opacity="0.40"
+                  d="M 295,202 Q 342,255 388,268" />
+                <path fill="none" stroke="#2a4868" stroke-width="1" stroke-dasharray="4,6" opacity="0.32"
+                  d="M 212,215 Q 285,242 388,268" />
+
+                <!-- === ROSA DOS VENTOS (ornada) === -->
+                <g transform="translate(548,68)">
+                  <circle r="27" fill="rgba(20,10,4,0.62)" stroke="#3a2010" stroke-width="1.2" />
+                  <circle r="24" fill="none" stroke="#4a2c12" stroke-width="0.5" opacity="0.55" />
+                  <!-- Ticks cardinais -->
+                  <line x1="0" y1="-24" x2="0" y2="-27" stroke="#5a3818" stroke-width="0.9" />
+                  <line x1="24" y1="0" x2="27" y2="0" stroke="#5a3818" stroke-width="0.9" />
+                  <line x1="0" y1="24" x2="0" y2="27" stroke="#5a3818" stroke-width="0.9" />
+                  <line x1="-24" y1="0" x2="-27" y2="0" stroke="#5a3818" stroke-width="0.9" />
+                  <!-- Ticks intercardinais -->
+                  <line x1="17" y1="-17" x2="19" y2="-19" stroke="#4a2c12" stroke-width="0.6" />
+                  <line x1="17" y1="17" x2="19" y2="19" stroke="#4a2c12" stroke-width="0.6" />
+                  <line x1="-17" y1="17" x2="-19" y2="19" stroke="#4a2c12" stroke-width="0.6" />
+                  <line x1="-17" y1="-17" x2="-19" y2="-19" stroke="#4a2c12" stroke-width="0.6" />
+                  <!-- Linhas de cruzamento -->
+                  <line x1="0" y1="-27" x2="0" y2="27" stroke="#3a2010" stroke-width="0.4" opacity="0.4" />
+                  <line x1="-27" y1="0" x2="27" y2="0" stroke="#3a2010" stroke-width="0.4" opacity="0.4" />
+                  <line x1="-19" y1="-19" x2="19" y2="19" stroke="#3a2010" stroke-width="0.3" opacity="0.28" />
+                  <line x1="19" y1="-19" x2="-19" y2="19" stroke="#3a2010" stroke-width="0.3" opacity="0.28" />
+                  <!-- Flecha N (dourada, longa) -->
+                  <polygon points="0,-23 2.8,-8  0,-3  -2.8,-8" fill="#c49020" />
+                  <!-- Flecha S (escura) -->
+                  <polygon points="0,23  2.8,8   0,3   -2.8,8" fill="#2e1608" opacity="0.88" />
+                  <!-- Pontas L/O -->
+                  <polygon points="23,0  9,2.2  3,0  9,-2.2" fill="#7a4c18" />
+                  <polygon points="-23,0 -9,2.2 -3,0 -9,-2.2" fill="#7a4c18" />
+                  <!-- Centro -->
+                  <circle r="3.8" fill="#1a0c06" stroke="#c49020" stroke-width="1.5" />
+                  <circle r="1.5" fill="#c49020" />
+                  <!-- Rótulos NSLO -->
+                  <text y="-31" text-anchor="middle" fill="#c49020" font-size="11" font-family="Cinzel"
+                    font-weight="700">N</text>
+                  <text y="37" text-anchor="middle" fill="#7a4c18" font-size="9" font-family="Cinzel">S</text>
+                  <text x="31" y="3.5" text-anchor="middle" fill="#7a4c18" font-size="9" font-family="Cinzel">L</text>
+                  <text x="-31" y="3.5" text-anchor="middle" fill="#7a4c18" font-size="9" font-family="Cinzel">O</text>
+                </g>
+
+                <!-- === ESCALA === -->
+                <g transform="translate(18,377)" opacity="0.78">
+                  <text x="40" y="-5" text-anchor="middle" fill="#2a1808" font-size="5.5" font-family="Cinzel"
+                    letter-spacing="0.12em">100 LÉGUAS</text>
+                  <rect x="0" y="0" width="40" height="4" fill="#2a1808" />
+                  <rect x="40" y="0" width="40" height="4" fill="none" stroke="#2a1808" stroke-width="0.9" />
+                  <line x1="0" y1="-2" x2="0" y2="6" stroke="#2a1808" stroke-width="1" />
+                  <line x1="40" y1="-2" x2="40" y2="6" stroke="#2a1808" stroke-width="0.8" />
+                  <line x1="80" y1="-2" x2="80" y2="6" stroke="#2a1808" stroke-width="1" />
+                </g>
+
+                <!-- === MOLDURA DECORATIVA === -->
+                <rect x="2" y="2" width="596" height="396" rx="1" fill="none" stroke="#2a1808" stroke-width="3.5" />
+                <rect x="6" y="6" width="588" height="388" rx="1" fill="none" stroke="#c49020" stroke-width="0.9"
+                  opacity="0.52" />
+                <rect x="9" y="9" width="582" height="382" rx="1" fill="none" stroke="#2a1808" stroke-width="0.5"
+                  opacity="0.45" />
+                <!-- Cantos ornamentados -->
+                <g stroke="#c49020" stroke-width="1.3" fill="none" opacity="0.68">
+                  <path d="M 2,24 L 2,2 L 24,2" />
+                  <path d="M 576,2 L 598,2 L 598,24" />
+                  <path d="M 2,376 L 2,398 L 24,398" />
+                  <path d="M 576,398 L 598,398 L 598,376" />
+                </g>
+                <g fill="#c49020" opacity="0.62">
+                  <polygon points="2,2 10,6 2,11" />
+                  <polygon points="598,2 590,6 598,11" />
+                  <polygon points="2,398 10,394 2,389" />
+                  <polygon points="598,398 590,394 598,389" />
+                </g>
+              </svg>
+
+              <div class="map-tooltip" id="mapTooltip">
+                <span class="map-tooltip-name"></span>
+              </div>
+            </div>
+
+            <!-- Descrições das terras -->
+            <div class="map-terras">
+              <div class="map-terra" id="desc-aurilandia">
+                <h4>Solmara</h4>
+                <p>Centro-leste das Três Terras. Grandes cidades muradas, mercados e o Castelo de Mahin com sua biblioteca arcana. Capital: <strong>Elenwel</strong> — dezessete becos, um mercado permanente e guardas que fingem não ver o que acontece às margens.</p>
+                <div class="map-terra-tags">
+                  <span class="tag">Elenwel</span><span class="tag">Castelo de Mahin</span><span class="tag">Ellith</span>
+                </div>
+                <a href="contos.html?terra=aurilandia" class="btn btn-secondary"
+                  style="font-size:0.6rem;padding:0.3rem 0.7rem;">Ver histórias</a>
+              </div>
+              <div class="map-terra" id="desc-sombras">
+                <h4>Terra das Sombras</h4>
+                <p>Oeste das Três Terras. Florestas densas e aldeias antigas onde o arcano acontece sem ser nomeado. De <strong>Boodale</strong> vieram os Arcturus — uma família que ninguém menciona voluntariamente. A "margem do esquecimento" fica aqui.</p>
+                <div class="map-terra-tags">
+                  <span class="tag">Boodale</span><span class="tag">Floresta do Acampamento</span>
+                </div>
+                <a href="contos.html?terra=sombras" class="btn btn-secondary"
+                  style="font-size:0.6rem;padding:0.3rem 0.7rem;">Ver histórias</a>
+              </div>
+              <div class="map-terra" id="desc-kala">
+                <h4>Ilhas de Kala</h4>
+                <p>Arquipélago arenoso ao sul. Mar de cor escura, ventos imprevisíveis. Pescadores que desconfiam de forasteiros. O <strong>Navio Fantasma</strong> é avistado ao largo em noites sem lua — sempre navegando em direção ao mesmo ponto que os mapas não mostram.</p>
+                <div class="map-terra-tags">
+                  <span class="tag">Oceano de Kala</span><span class="tag">Navio Fantasma</span><span class="tag">Narval</span>
+                </div>
+                <a href="contos.html?terra=kala" class="btn btn-secondary"
+                  style="font-size:0.6rem;padding:0.3rem 0.7rem;">Ver histórias</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Links das seções -->
+        <div class="box reveal">
+          <div class="box-header">
+            <span class="box-title">Explorar o Grimório</span>
+          </div>
+          <div class="box-body">
+            <div class="sections-grid">
+              <a href="contos.html" class="section-link-box">
+                <div class="slb-icon">[ Sagas ]</div>
+                <div class="slb-title">Sagas &amp; Contos</div>
+                <div class="slb-desc">Acompanhe as aventuras de Athos, Gunnar e outros heróis pelas Três Terras.</div>
+              </a>
+              <a href="personagens.html" class="section-link-box">
+                <div class="slb-icon">[ Arquivo ]</div>
+                <div class="slb-title">Personagens</div>
+                <div class="slb-desc">Fichas de bruxos, guerreiros, bandidos e demais habitantes do mundo.</div>
+              </a>
+              <a href="grimorio.html" class="section-link-box">
+                <div class="slb-icon">[ Arcano ]</div>
+                <div class="slb-title">Grimório</div>
+                <div class="slb-desc">Objetos mágicos e criaturas catalogados pelo explorador Albert Kust.</div>
+              </a>
+              <a href="jornal.html" class="section-link-box">
+                <div class="slb-icon">[ Notícias ]</div>
+                <div class="slb-title">Jornal Solmara</div>
+                <div class="slb-desc">Os casos mais estranhos do mundo: golens apaixonados, vampiros redimidos.</div>
+              </a>
+            </div>
+          </div>
+        </div>
+
+      </main>
+
+      <!-- ── SIDEBAR ── -->
+      <aside class="sidebar">
+
+        <div class="widget">
+          <div class="widget-header"><span class="widget-title">Sobre o Mundo</span></div>
+          <div class="widget-body">
+            <p class="widget-text">
+              "Aqui é uma terra antiga, com velhos encantamentos, seres místicos..."
+              <br><br>
+              Um universo de fantasia original documentado pelo explorador Albert Kust
+              ao longo de suas viagens pelas Três Terras.
+            </p>
+          </div>
+        </div>
+
+        <div class="widget">
+          <div class="widget-header"><span class="widget-title">Atualizações</span></div>
+          <div class="widget-body">
+            <ul class="widget-list">
+              <li>No Olho do Furacão — Cap. III</li>
+              <li>O Bruxo e o Guarda — Cap. II</li>
+              <li>A Queda do Acampamento — Cap. I</li>
+              <li>A Origem das Ilhas de Kala</li>
+            </ul>
+          </div>
+        </div>
+
+      </aside>
+    </div>
+  </div>
+
+  <!-- ══ RODAPÉ ══ -->
+  <footer class="site-footer">
+    <div class="footer-links">
+      <a href="contos.html">Sagas</a>
+      <a href="personagens.html">Personagens</a>
+      <a href="grimorio.html">Grimório</a>
+      <a href="jornal.html">Jornal</a>
+    </div>
+    <br>
+    <p class="footer-copy">Bardos & Bruxos &middot; Documentado pelo explorador Albert Kust</p>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+
+</html>

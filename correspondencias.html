@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cartas & Correspondências — Contos das Três Terras</title>
+  <meta name="description" content="Arquivo de cartas, despachos e bilhetes recolhidos pelo explorador Albert Kust em suas viagens pelas Três Terras.">
+  <meta name="theme-color" content="#2a1208">
+  <meta property="og:type"        content="website">
+  <meta property="og:title"       content="Cartas & Correspondências — Três Terras">
+  <meta property="og:description" content="Documentos reais de um mundo inventado. Cartas de bruxos, despachos da guarda, bilhetes sem assinatura.">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Cinzel+Decorative:wght@400;700&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="header-corners"></div>
+    <div class="header-corners-bottom"></div>
+    <div class="site-title">Bardos & Bruxos</div>
+    <div class="header-divider"><span>✦</span></div>
+    <div class="site-tagline">Uma terra antiga · Velhos encantamentos · Seres místicos</div>
+  </header>
+
+  <nav class="site-nav">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-link">Início</a>
+      <a href="contos.html" class="nav-link">Sagas &amp; Contos</a>
+      <a href="personagens.html" class="nav-link">Personagens</a>
+      <a href="grimorio.html" class="nav-link">Grimório</a>
+      <a href="jornal.html" class="nav-link">Jornal</a>
+      <a href="cronologia.html" class="nav-link">Cronologia</a>
+      <a href="lugares.html" class="nav-link">Lugares</a>
+      <a href="taverna.html" class="nav-link">Taverna</a>
+      <a href="correspondencias.html" class="nav-link active">Correspondências</a>
+      <a href="bestiario.html" class="nav-link">Bestiário</a>
+      <a href="magias.html" class="nav-link">Magias</a>
+      <a href="oraculo.html" class="nav-link">Oráculo</a>
+      <a href="diario.html" class="nav-link">Diário</a>
+      <a href="biblioteca.html" class="nav-link">Biblioteca</a>
+      <a href="reliquias.html" class="nav-link">Relíquias</a>
+      <a href="faccoes.html" class="nav-link">Facções</a>
+      <a href="procurado.html" class="nav-link">Procurado</a>
+      <a href="sobre.html" class="nav-link">Sobre</a>
+    </div>
+  </nav>
+
+  <div class="page-wrap">
+    <div class="page-layout">
+
+      <main>
+
+        <div class="box reveal">
+          <div class="box-header">
+            <span class="box-title">Arquivo de Correspondências</span>
+            <span class="badge">4 documentos</span>
+          </div>
+          <div class="box-body">
+            <p class="widget-text" style="margin-bottom:0;">
+              Cartas, despachos e bilhetes recolhidos ao longo das expedições. Alguns foram entregues. Outros, nunca.
+            </p>
+          </div>
+        </div>
+
+        <!-- Grade de envelopes -->
+        <div class="envelope-grid reveal">
+
+          <!-- Carta 1 — Despacho Oficial -->
+          <button class="envelope envelope--oficial" data-letter="carta-oficial" aria-label="Abrir despacho oficial">
+            <div class="envelope-flap"></div>
+            <div class="envelope-seal envelope-seal--oficial">
+              <span>G</span>
+            </div>
+            <div class="envelope-body">
+              <div class="envelope-label">Despacho Oficial</div>
+              <div class="envelope-route">
+                <span class="envelope-from">Cap. Droven Halst · Guarda de Elenwel</span>
+                <span class="envelope-arrow">→</span>
+                <span class="envelope-to">Conselho dos Magistrados · Solmara</span>
+              </div>
+              <div class="envelope-date">3º dia · Mês das Cinzas · Ano 412</div>
+            </div>
+          </button>
+
+          <!-- Carta 2 — A. Kust ao editor -->
+          <button class="envelope envelope--kust" data-letter="carta-kust" aria-label="Abrir carta de Albert Kust">
+            <div class="envelope-flap"></div>
+            <div class="envelope-seal envelope-seal--kust">
+              <span>K</span>
+            </div>
+            <div class="envelope-body">
+              <div class="envelope-label">Correspondência Pessoal</div>
+              <div class="envelope-route">
+                <span class="envelope-from">Albert Kust · Margens Ocidentais</span>
+                <span class="envelope-arrow">→</span>
+                <span class="envelope-to">Aldric Penne · Casa Editorial · Elenwel</span>
+              </div>
+              <div class="envelope-date">17º dia · Mês dos Ventos · Ano 411</div>
+            </div>
+          </button>
+
+          <!-- Carta 3 — Athos a Gunnar -->
+          <button class="envelope envelope--pessoal" data-letter="carta-athos" aria-label="Abrir nota de Athos">
+            <div class="envelope-flap"></div>
+            <div class="envelope-seal envelope-seal--athos">
+              <span>✦</span>
+            </div>
+            <div class="envelope-body">
+              <div class="envelope-label">Nota Cifrada</div>
+              <div class="envelope-route">
+                <span class="envelope-from">A.A.</span>
+                <span class="envelope-arrow">→</span>
+                <span class="envelope-to">G.</span>
+              </div>
+              <div class="envelope-date">Sem data · Antes da queda do acampamento</div>
+            </div>
+          </button>
+
+          <!-- Carta 4 — Anônima -->
+          <button class="envelope envelope--anonimo" data-letter="carta-anonima" aria-label="Abrir bilhete anônimo">
+            <div class="envelope-flap"></div>
+            <div class="envelope-seal envelope-seal--anonimo">
+              <span>?</span>
+            </div>
+            <div class="envelope-body">
+              <div class="envelope-label">Bilhete Sem Assinatura</div>
+              <div class="envelope-route">
+                <span class="envelope-from">Desconhecido</span>
+                <span class="envelope-arrow">→</span>
+                <span class="envelope-to">Quem encontrar</span>
+              </div>
+              <div class="envelope-date">Encontrado em Boodale · Ano desconhecido</div>
+            </div>
+          </button>
+
+        </div><!-- /envelope-grid -->
+
+      </main>
+
+      <!-- SIDEBAR -->
+      <aside class="sidebar">
+
+        <div class="widget">
+          <div class="widget-header"><span class="widget-title">Tipos de Documento</span></div>
+          <div class="widget-body">
+            <ul class="widget-list">
+              <li>Despachos Oficiais</li>
+              <li>Correspondência Pessoal</li>
+              <li>Notas Cifradas</li>
+              <li>Bilhetes Anônimos</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="widget">
+          <div class="widget-header"><span class="widget-title">Nota do Arquivista</span></div>
+          <div class="widget-body">
+            <p class="widget-text">
+              "Nem toda carta chega. Algumas ficam guardadas por anos antes de qualquer olho as ler.
+              Estas foram encontradas ao longo das expedições — em bolsos, gavetas, entre páginas de livros que ninguém abria faz tempo."
+              <br><br>— A. Kust
+            </p>
+          </div>
+        </div>
+
+        <div class="widget">
+          <div class="widget-header"><span class="widget-title">Arquivo</span></div>
+          <div class="widget-body">
+            <ul class="widget-nav">
+              <li><a href="grimorio.html">Grimório Arcano</a></li>
+              <li><a href="jornal.html">Jornal Solmara</a></li>
+              <li><a href="personagens.html">Fichas de Personagens</a></li>
+            </ul>
+          </div>
+        </div>
+
+      </aside>
+
+    </div>
+  </div>
+
+  <!-- ══ MODAL DE CARTA ══ -->
+  <div class="letter-modal" id="letterModal" role="dialog" aria-modal="true" aria-label="Carta aberta">
+    <div class="letter-modal-backdrop"></div>
+    <div class="letter-modal-content">
+      <button class="letter-modal-close" aria-label="Fechar carta">✕</button>
+      <div class="letter-doc" id="letterDoc"></div>
+    </div>
+  </div>
+
+  <!-- ══ CONTEÚDO DAS CARTAS (templates ocultos) ══ -->
+  <template id="carta-oficial">
+    <div class="letter-doc--oficial">
+      <div class="letter-doc-header">
+        <div class="letter-doc-stamp">GUARDA DE ELENWEL<br>DESPACHO OFICIAL</div>
+        <div class="letter-doc-title">Relatório de Ocorrência Nº 7 — Bruxo Foragido</div>
+        <div class="letter-doc-meta">
+          <span>De: Capitão Droven Halst, 3ª Divisão, Guarda de Elenwel</span>
+          <span>Para: Conselho dos Magistrados de Solmara</span>
+          <span>Data: 3º dia do Mês das Cinzas, Ano 412 da Era Dourada</span>
+        </div>
+      </div>
+      <div class="letter-doc-body">
+        <p>Ao ilustríssimo Conselho,</p>
+        <p>Conforme protocolo da Terceira Divisão, venho por meio deste comunicar o seguinte: na madrugada do 1º dia do Mês das Cinzas, o acampamento provisório situado a leste do Bosque Cinza foi atacado por forças ainda não identificadas. Dos dezoito homens presentes, cinco não retornaram às muralhas. Os demais relatam fenômenos de natureza arcana — luzes sem origem, sons que não correspondiam a nenhuma forma humana ou animal conhecida.</p>
+        <p>O indivíduo conhecido como Athos Arcturus, bruxo registrado sob supervisão do Conselho, não foi localizado após o ocorrido. Há razões para crer que sua ausência não é acidental.</p>
+        <p>Solicito autorização para emitir ordem de busca de grau três, com validade em todo o território de Solmara e postos de controle nas fronteiras com a Terra das Sombras.</p>
+        <p>O Conselho deve saber que não há indícios de que Arcturus tenha agido contra os homens desta divisão diretamente. Contudo, sua presença no acampamento na noite do ataque e seu desaparecimento subsequente não podem ser tratados como coincidência.</p>
+        <p>Aguardo determinações.</p>
+        <div class="letter-doc-sign">
+          <span>Droven Halst</span>
+          <span>Capitão — 3ª Divisão</span>
+          <span>Guarda de Elenwel</span>
+        </div>
+      </div>
+    </div>
+  </template>
+
+  <template id="carta-kust">
+    <div class="letter-doc--kust">
+      <div class="letter-doc-header">
+        <div class="letter-doc-title">Carta ao Editor</div>
+        <div class="letter-doc-meta">
+          <span>De: Albert Kust, acampamento nas Margens Ocidentais</span>
+          <span>Para: Sr. Aldric Penne, Casa Editorial Penne &amp; Filhos, Elenwel</span>
+          <span>17º dia do Mês dos Ventos, Ano 411</span>
+        </div>
+      </div>
+      <div class="letter-doc-body">
+        <p>Aldric,</p>
+        <p>Sei que o segundo tomo já deveria estar na sua mesa. Não está, e me desculpe por isso. Mas preciso te contar o que encontrei antes que eu mesmo comece a duvidar.</p>
+        <p>Estou há treze dias nas margens ocidentais, no ponto onde Solmara termina e a Terra das Sombras começa — ou onde deveriam terminar e começar, porque a fronteira aqui não funciona como em nenhum mapa que já vi. O solo muda de cor num raio de cinquenta passos. A pedra dourada de Solmara vai escurecendo aos poucos, como se alguém tivesse passado fuligem, até virar a argila quase preta que cobre o chão das florestas de lá.</p>
+        <p>Na noite do décimo dia ouvi algo. Não sei descrever com precisão — e tu sabes que eu raramente admito isso. Era um som baixo, constante, que não vinha de nenhuma direção específica. Vinha de baixo. Como se o próprio solo estivesse respirando.</p>
+        <p>Fiz anotações. Fiz os desenhos. Quando chegar em Elenwel te mostro tudo.</p>
+        <p>Mas há uma coisa que não vou colocar no livro, pelo menos não ainda: a sensação de que aquele lugar me reconheceu. Não é a primeira vez que sinto isso nas fronteiras entre as Terras. Mas desta vez foi diferente. Foi mais longo. Mais deliberado.</p>
+        <p>Cuida da tipografia do mapa do capítulo três. A legenda ficou pequena demais na última prova.</p>
+        <p>Em breve.</p>
+        <div class="letter-doc-sign">
+          <span>A. Kust</span>
+        </div>
+      </div>
+    </div>
+  </template>
+
+  <template id="carta-athos">
+    <div class="letter-doc--athos">
+      <div class="letter-doc-header">
+        <div class="letter-doc-title">— sem título —</div>
+        <div class="letter-doc-meta">
+          <span>De: A.A.</span>
+          <span>Para: G.</span>
+          <span>Sem data</span>
+        </div>
+      </div>
+      <div class="letter-doc-body">
+        <p>Quando você ler isso eu já terá partido.</p>
+        <p>Não foi o que planejei. Mas as coisas raramente são. Você sabe disso melhor do que eu.</p>
+        <p>O acampamento não é mais seguro. Não desde a noite passada. Não vou te dizer o que aconteceu porque se essa carta for interceptada antes de chegar às suas mãos não quero que o nome de ninguém apareça aqui.</p>
+        <p>Vá para Ellith. Fica na cidade velha, na parte baixa — tem uma estalagem com uma lâmpada verde na porta. Peça pelo Venn e diz que vem de minha parte. Ele sabe quem eu sou.</p>
+        <p>Não venha atrás de mim. Não ainda.</p>
+        <p>Se em trinta dias eu não aparecer em Ellith, então apareça. Mas não antes.</p>
+        <p>Cuida do Dante.</p>
+        <div class="letter-doc-sign">
+          <span>A.</span>
+        </div>
+      </div>
+    </div>
+  </template>
+
+  <template id="carta-anonima">
+    <div class="letter-doc--anonimo">
+      <div class="letter-doc-header">
+        <div class="letter-doc-title">[ sem título · papel rasgado ]</div>
+        <div class="letter-doc-meta">
+          <span>Remetente desconhecido</span>
+          <span>Encontrado dobrado sob uma pedra em Boodale</span>
+        </div>
+      </div>
+      <div class="letter-doc-body">
+        <p>O navio não tem bandeira porque não tem porto.</p>
+        <p>Você vai ouvir que aparece só em noites sem lua. Isso é mentira — ou melhor, é uma verdade incompleta. Ele aparece quando alguém no mar está procurando algo que não deveria encontrar. A lua não tem nada a ver com isso.</p>
+        <p>Eu o vi três vezes. Da primeira fui embora antes que chegasse perto. Da segunda fiquei, e perdi dois dias sem saber onde estava. Da terceira não me lembro.</p>
+        <p>Se você vir as luzes no horizonte antes da tempestade — não são o navio. As luzes do navio aparecem depois da tempestade, quando o mar já acalmou e você começa a achar que passou.</p>
+        <p>Não tente seguir.</p>
+        <p>Não porque é perigoso. Porque você vai conseguir.</p>
+      </div>
+    </div>
+  </template>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p>Contos das Três Terras &copy; 2026 · Documentado por Albert Kust</p>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

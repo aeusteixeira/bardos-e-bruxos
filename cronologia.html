@@ -1,0 +1,867 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cronologia — Bardos & Bruxos</title>
+  <meta name="description" content="A linha do tempo das Três Terras: da fuga de Magno e a fundação das Ilhas de Kala até a Saga de Athos Arcturus em Elenwel.">
+  <meta name="theme-color" content="#2a1208">
+  <meta property="og:type"        content="website">
+  <meta property="og:title"       content="Cronologia das Três Terras">
+  <meta property="og:description" content="Da Era dos Primeiros Anos até a Saga de Athos. O registro do que aconteceu, compilado por Albert Kust.">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Cinzel+Decorative:wght@400;700&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    /* ── Cronologia — Pergaminho Desenrolado ───────────────────── */
+
+    /* Wrapper externo: apenas posicionamento */
+    .crono-outer {
+      max-width: 900px;
+      margin: 2.5rem auto 5rem;
+      padding: 0 1.5rem;
+    }
+
+    /* Borda enrolada: topo */
+    .scroll-roll--top {
+      height: 32px;
+      background: linear-gradient(to bottom,
+        #4a2c08 0%,
+        #8a5518 30%,
+        #c49535 65%,
+        #e8d090 88%,
+        #f5e8c0 100%
+      );
+      border-radius: 3px 3px 0 0;
+      box-shadow:
+        0 -3px 10px rgba(0,0,0,.5),
+        0 4px 10px rgba(0,0,0,.25),
+        inset 0 -1px 0 rgba(0,0,0,.12);
+      position: relative;
+    }
+    .scroll-roll--top::after {
+      content: '';
+      position: absolute;
+      bottom: 5px;
+      left: 8%;
+      right: 8%;
+      height: 1px;
+      background: rgba(0,0,0,.1);
+      border-radius: 50%;
+    }
+
+    /* Corpo do pergaminho */
+    .scroll-body {
+      background-color: #f2e3b0;
+      background-image:
+        repeating-linear-gradient(
+          transparent 0px, transparent 31px,
+          rgba(120,80,20,.07) 31px, rgba(120,80,20,.07) 32px
+        );
+      padding: 3rem 3.5rem 3.5rem;
+      box-shadow:
+        8px 0 18px rgba(0,0,0,.3),
+        -8px 0 18px rgba(0,0,0,.3),
+        inset 6px 0 16px rgba(0,0,0,.06),
+        inset -6px 0 16px rgba(0,0,0,.06);
+    }
+
+    /* Borda enrolada: base */
+    .scroll-roll--bottom {
+      height: 32px;
+      background: linear-gradient(to top,
+        #4a2c08 0%,
+        #8a5518 30%,
+        #c49535 65%,
+        #e8d090 88%,
+        #f5e8c0 100%
+      );
+      border-radius: 0 0 3px 3px;
+      box-shadow:
+        0 3px 10px rgba(0,0,0,.5),
+        0 -4px 10px rgba(0,0,0,.25),
+        inset 0 1px 0 rgba(0,0,0,.12);
+      position: relative;
+    }
+    .scroll-roll--bottom::before {
+      content: '';
+      position: absolute;
+      top: 5px;
+      left: 8%;
+      right: 8%;
+      height: 1px;
+      background: rgba(0,0,0,.1);
+      border-radius: 50%;
+    }
+
+    /* Cabeçalho dentro do pergaminho */
+    .crono-head {
+      text-align: center;
+      padding-bottom: 2.5rem;
+      margin-bottom: 2.5rem;
+      border-bottom: 1px solid rgba(120,80,20,.2);
+    }
+    .crono-eyebrow {
+      font-family: var(--font-head);
+      font-size: .55rem;
+      letter-spacing: .3em;
+      text-transform: uppercase;
+      color: rgba(100,60,10,.55);
+      margin-bottom: .6rem;
+    }
+    .crono-h1 {
+      font-family: 'Cinzel Decorative', serif;
+      font-size: clamp(1.6rem, 4vw, 2.6rem);
+      color: #3a1e08;
+      letter-spacing: .04em;
+      margin-bottom: 1.4rem;
+    }
+    .crono-quote {
+      font-family: var(--font-body);
+      font-size: .93rem;
+      font-style: italic;
+      color: rgba(50,25,5,.65);
+      border-left: 3px solid rgba(160,100,20,.4);
+      padding: .6rem 1rem;
+      margin: 0 auto;
+      max-width: 520px;
+      text-align: left;
+      line-height: 1.8;
+    }
+    .crono-quote cite {
+      display: block;
+      margin-top: .5rem;
+      font-style: normal;
+      font-size: .78rem;
+      color: rgba(120,70,10,.55);
+      font-family: var(--font-head);
+      letter-spacing: .1em;
+    }
+
+    /* Seção de era — dentro do pergaminho, sem card próprio */
+    .crono-era-section {
+      margin-bottom: 1rem;
+    }
+    .crono-era-header {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 0;
+    }
+    .crono-era-header::before {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(to right, transparent, rgba(120,80,20,.3));
+    }
+    .crono-era-header::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(to left, transparent, rgba(120,80,20,.3));
+    }
+    .crono-era-name {
+      font-family: var(--font-head);
+      font-size: .58rem;
+      letter-spacing: .22em;
+      text-transform: uppercase;
+      color: #8a3010;
+      white-space: nowrap;
+    }
+
+    /* Trilho de scroll */
+    .crono-scroll-wrap {
+      overflow-x: auto;
+      padding: .5rem 0 1rem;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(120,80,20,.3) transparent;
+      -webkit-overflow-scrolling: touch;
+    }
+    .crono-scroll-wrap::-webkit-scrollbar { height: 3px; }
+    .crono-scroll-wrap::-webkit-scrollbar-track { background: transparent; }
+    .crono-scroll-wrap::-webkit-scrollbar-thumb {
+      background: rgba(120,80,20,.3);
+      border-radius: 2px;
+    }
+
+    .crono-rail {
+      position: relative;
+      display: flex;
+      align-items: center;
+      min-width: max-content;
+      padding: 3.5rem 2rem;
+    }
+    .crono-rail-line {
+      position: absolute;
+      top: 50%;
+      left: 0;
+      right: 0;
+      height: 1px;
+      background: linear-gradient(
+        to right,
+        transparent 0%,
+        rgba(120,80,20,.5) 3%,
+        rgba(120,80,20,.5) 97%,
+        transparent 100%
+      );
+      transform: translateY(-50%);
+      pointer-events: none;
+    }
+
+    /* Nó */
+    .crono-node-wrap {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .crono-node {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: .55rem;
+      min-width: 150px;
+      max-width: 165px;
+      padding: 0 .75rem;
+      background: none;
+      border: none;
+      cursor: pointer;
+      text-align: center;
+      z-index: 1;
+    }
+    .crono-node-top {
+      font-family: var(--font-head);
+      font-size: .5rem;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      color: rgba(120,80,20,.6);
+      min-height: 2.8rem;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      line-height: 1.5;
+      transition: color .2s;
+    }
+    .crono-node-dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      background: rgba(120,80,20,.55);
+      border: 2px solid #f2e3b0;
+      box-shadow: 0 0 0 1px rgba(120,80,20,.4);
+      transition: transform .25s, background .25s, box-shadow .25s;
+      flex-shrink: 0;
+    }
+    .crono-node--major .crono-node-dot {
+      width: 15px;
+      height: 15px;
+      background: #8a3010;
+      border-color: #f2e3b0;
+      box-shadow: 0 0 0 1px #8a3010;
+    }
+    .crono-node-bottom {
+      font-family: var(--font-body);
+      font-size: .82rem;
+      font-style: italic;
+      color: rgba(40,20,5,.6);
+      min-height: 2.8rem;
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      line-height: 1.35;
+      transition: color .2s;
+    }
+
+    .crono-node:hover .crono-node-dot {
+      transform: scale(1.4);
+      background: rgba(120,80,20,.8);
+      box-shadow: 0 0 6px rgba(120,80,20,.3), 0 0 0 1px rgba(120,80,20,.7);
+    }
+    .crono-node:hover .crono-node-top { color: #8a3010; }
+    .crono-node:hover .crono-node-bottom { color: #2a1408; }
+
+    .crono-node.active .crono-node-dot {
+      transform: scale(1.65);
+      background: rgba(120,80,20,.9);
+      box-shadow: 0 0 10px rgba(120,80,20,.35), 0 0 0 2px rgba(120,80,20,.7);
+    }
+    .crono-node.active .crono-node-top { color: #8a3010; }
+    .crono-node.active .crono-node-bottom { color: #2a1408; font-style: normal; }
+    .crono-node--major.active .crono-node-dot {
+      background: #8a3010;
+      box-shadow: 0 0 10px rgba(138,48,16,.4), 0 0 0 2px #8a3010;
+    }
+
+    /* Painel de detalhe */
+    .crono-panel {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height .45s ease, opacity .3s ease;
+      opacity: 0;
+    }
+    .crono-panel.open {
+      max-height: 500px;
+      opacity: 1;
+      padding-bottom: 1.5rem;
+    }
+    .crono-panel-inner {
+      background: rgba(120,80,20,.07);
+      border: 1px solid rgba(120,80,20,.18);
+      border-radius: 2px;
+      padding: 1.4rem 1.8rem;
+    }
+    .crono-panel-year {
+      font-family: var(--font-head);
+      font-size: .58rem;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+      color: #8a3010;
+      margin-bottom: .35rem;
+    }
+    .crono-panel-title {
+      font-family: 'Cinzel Decorative', serif;
+      font-size: 1rem;
+      color: #2a1408;
+      margin-bottom: .85rem;
+      line-height: 1.4;
+    }
+    .crono-panel-desc {
+      font-family: var(--font-body);
+      font-size: .95rem;
+      color: rgba(40,20,5,.75);
+      line-height: 1.8;
+      margin: 0 0 .85rem;
+    }
+    .crono-panel-source {
+      display: inline-block;
+      font-family: var(--font-head);
+      font-size: .55rem;
+      letter-spacing: .15em;
+      text-transform: uppercase;
+      color: rgba(120,80,20,.75);
+      border: 1px solid rgba(120,80,20,.3);
+      padding: .2rem .65rem;
+      border-radius: 2px;
+      text-decoration: none;
+      transition: color .2s, border-color .2s;
+    }
+    .crono-panel-source:hover { color: #8a3010; border-color: #8a3010; }
+    .crono-panel-source.hidden { display: none; }
+
+    /* Nota final — parte do pergaminho */
+    .crono-nota {
+      margin-top: 2rem;
+      padding-top: 1.8rem;
+      border-top: 1px solid rgba(120,80,20,.2);
+      font-family: var(--font-body);
+      font-size: .88rem;
+      font-style: italic;
+      color: rgba(50,25,5,.5);
+      line-height: 1.85;
+      text-align: center;
+    }
+    .crono-nota cite {
+      display: block;
+      margin-top: .6rem;
+      font-style: normal;
+      font-size: .72rem;
+      font-family: var(--font-head);
+      letter-spacing: .12em;
+      color: rgba(120,80,20,.55);
+    }
+
+    @media (max-width: 640px) {
+      .crono-node { min-width: 120px; }
+      .scroll-body { padding: 2rem 1.5rem 2.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="header-corners"></div>
+    <div class="header-corners-bottom"></div>
+    <div class="site-title">Bardos & Bruxos</div>
+    <div class="header-divider"><span>✦</span></div>
+    <div class="site-tagline">Uma terra antiga · Velhos encantamentos · Seres místicos</div>
+  </header>
+
+  <nav class="site-nav">
+    <div class="nav-inner">
+      <a href="index.html"            class="nav-link">Início</a>
+      <a href="contos.html"           class="nav-link">Sagas &amp; Contos</a>
+      <a href="personagens.html"      class="nav-link">Personagens</a>
+      <a href="grimorio.html"         class="nav-link">Grimório</a>
+      <a href="jornal.html"           class="nav-link">Jornal</a>
+      <a href="cronologia.html"       class="nav-link active">Cronologia</a>
+      <a href="lugares.html"          class="nav-link">Lugares</a>
+      <a href="taverna.html"          class="nav-link">Taverna</a>
+      <a href="correspondencias.html" class="nav-link">Correspondências</a>
+      <a href="bestiario.html"        class="nav-link">Bestiário</a>
+      <a href="magias.html"           class="nav-link">Magias</a>
+      <a href="oraculo.html"          class="nav-link">Oráculo</a>
+      <a href="diario.html"           class="nav-link">Diário</a>
+      <a href="biblioteca.html"       class="nav-link">Biblioteca</a>
+      <a href="reliquias.html"        class="nav-link">Relíquias</a>
+      <a href="faccoes.html"          class="nav-link">Facções</a>
+      <a href="procurado.html"        class="nav-link">Procurado</a>
+      <a href="sobre.html"            class="nav-link">Sobre</a>
+    </div>
+  </nav>
+
+  <div class="crono-outer">
+    <div class="scroll-roll--top"></div>
+    <div class="scroll-body">
+
+    <div class="crono-head reveal">
+      <p class="crono-eyebrow">Albert Kust · Explorador &amp; Documentarista</p>
+      <h1 class="crono-h1">Cronologia das Três Terras</h1>
+      <blockquote class="crono-quote">
+        "Tentei organizar o que sei em ordem. O problema é que o mundo não aconteceu em ordem.
+        Há lacunas onde deveria haver fatos, fatos onde deveria haver lacunas, e ao menos três eventos
+        que parecem ter ocorrido simultaneamente em lugares impossíveis de se alcançar ao mesmo tempo.
+        Anotei assim mesmo."
+        <cite>— Albert Kust</cite>
+      </blockquote>
+    </div>
+
+    <!-- ── ERA DOS PRIMEIROS ANOS ─────────────────────────────── -->
+    <section class="crono-era-section reveal">
+      <div class="crono-era-header">
+        <span class="crono-era-name">Era dos Primeiros Anos</span>
+      </div>
+      <div class="crono-scroll-wrap">
+        <div class="crono-rail">
+          <div class="crono-rail-line"></div>
+
+          <div class="crono-node-wrap">
+            <button class="crono-node"
+              data-year="Período Anterior à Fundação"
+              data-title="As Ilhas de Kala são apenas pedras"
+              data-href="" data-source="">
+              <div class="crono-node-top">Período Anterior</div>
+              <div class="crono-node-dot"></div>
+              <div class="crono-node-bottom">As ilhas são apenas pedras</div>
+            </button>
+            <div class="crono-node-desc" hidden>Seis afloramentos rochosos no mar do sul, sem nome nem habitação. Expedições de mineração chegam sazonalmente para extrair o aço de Kala — o único metal do mundo que não cede à bigorna — e partem sem olhar para trás.</div>
+          </div>
+
+          <div class="crono-node-wrap">
+            <button class="crono-node crono-node--major"
+              data-year="Era dos Primeiros Anos — Início"
+              data-title="Magno é condenado à morte em Mahin"
+              data-href="contos/kala-origem.html"
+              data-source="A Origem das Ilhas de Kala →">
+              <div class="crono-node-top">Era Inicial</div>
+              <div class="crono-node-dot"></div>
+              <div class="crono-node-bottom">Magno condenado</div>
+            </button>
+            <div class="crono-node-desc" hidden>O estudioso Magno, filho de um copista, é descoberto praticando feitiçaria. O Protetor Adohorn pronuncia sentença de morte na praça pública diante de uma cadeira vazia — Magno já havia fugido pelos fundos com três livros e um punhado de moedas. A Lei Magno é decretada em seguida, proibindo qualquer forma de estudo arcano em Mahin. Permanecerá em vigor por gerações.</div>
+          </div>
+
+          <div class="crono-node-wrap">
+            <button class="crono-node"
+              data-year="Meses depois"
+              data-title="Magno chega às Ilhas de Kala"
+              data-href="contos/kala-origem.html"
+              data-source="A Origem das Ilhas de Kala →">
+              <div class="crono-node-top">Meses depois</div>
+              <div class="crono-node-dot"></div>
+              <div class="crono-node-bottom">Magno chega às ilhas</div>
+            </button>
+            <div class="crono-node-desc" hidden>Após meses em fuga pelas florestas, Magno conserta um barco abandonado com piche e resina e se lança ao sul sem destino. Três dias de navegação depois, as pedras aparecem no horizonte. Encontra cinco mineradores acampados. Em circunstâncias que permanecem divergentes nos relatos, os mineradores vão embora. Magno fica.</div>
+          </div>
+
+          <div class="crono-node-wrap">
+            <button class="crono-node crono-node--major"
+              data-year="122 anos de construção"
+              data-title="Os seis castelos erguem-se das pedras"
+              data-href="contos/kala-origem.html"
+              data-source="A Origem das Ilhas de Kala →">
+              <div class="crono-node-top">122 anos</div>
+              <div class="crono-node-dot"></div>
+              <div class="crono-node-bottom">Os seis castelos erguem-se</div>
+            </button>
+            <div class="crono-node-desc" hidden>Usando a Transmutação da Matéria e Não-Matéria — a capacidade de reorganizar a pedra sem destruí-la — Magno ergue seis castelos e seis cidades a partir das próprias rochas. Com o tempo, outros bruxos chegam às ilhas: foragidos, curiosos, pessoas que aprenderam a se esconder. São quase duzentos ao final. Uma barreira de ocultação é erguida coletivamente para esconder as ilhas dos barcos de Adohorn.</div>
+          </div>
+
+          <div class="crono-node-wrap">
+            <button class="crono-node"
+              data-year="Fundação das ilhas"
+              data-title="Os seis líderes são escolhidos"
+              data-href="contos/kala-origem.html"
+              data-source="A Origem das Ilhas de Kala →">
+              <div class="crono-node-top">Fundação</div>
+              <div class="crono-node-dot"></div>
+              <div class="crono-node-bottom">Seis líderes escolhidos</div>
+            </button>
+            <div class="crono-node-desc" hidden>Magno convoca uma reunião de quatro dias. Cinco líderes são escolhidos: George I (Castelo Alfred, com sua biblioteca), Har (Castelo Corvo, o mais silencioso e o mais perigoso), Catarina (Castelo Lilō, a única que chegou por conta própria), Aniana (Castelo Gueda, a única nascida nas ilhas) e um quinto não nomeado. Magno fica com o Castelo Athelwolf. A primeira lei: quando um líder morrer, a cidade vota pelo próximo.</div>
+          </div>
+
+          <div class="crono-node-wrap">
+            <button class="crono-node crono-node--major"
+              data-year="Décadas após a fundação"
+              data-title="A Batalha contra Adohorn"
+              data-href="contos/kala-origem.html"
+              data-source="A Origem das Ilhas de Kala →">
+              <div class="crono-node-top">Décadas depois</div>
+              <div class="crono-node-dot"></div>
+              <div class="crono-node-bottom">A Batalha contra Adohorn</div>
+            </button>
+            <div class="crono-node-desc" hidden>Adohorn descobre as ilhas. Uma frota aparece no horizonte, grande demais para o feitiço de ocultação cobrir. A batalha dura três dias. No segundo dia, Magno e Adohorn se encontram numa ponte sobre o canal central — falam por dez minutos antes de qualquer coisa acontecer. A ponte colapsa. Ambos caem. Adohorn não é encontrado. Magno é encontrado na manhã seguinte, exausto entre as pedras, mas vivo.</div>
+          </div>
+
+        </div>
+      </div>
+      <div class="crono-panel">
+        <div class="crono-panel-inner">
+          <div class="crono-panel-year"></div>
+          <div class="crono-panel-title"></div>
+          <p class="crono-panel-desc"></p>
+          <a class="crono-panel-source hidden" href="#"></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── ERA RECENTE ────────────────────────────────────────── -->
+    <section class="crono-era-section reveal">
+      <div class="crono-era-header">
+        <span class="crono-era-name">Era Recente</span>
+      </div>
+      <div class="crono-scroll-wrap">
+        <div class="crono-rail">
+          <div class="crono-rail-line"></div>
+
+          <div class="crono-node-wrap">
+            <button class="crono-node"
+              data-year="Ano 1161"
+              data-title="Fernando Arcturus Solaris nasce"
+              data-href="contos/fernando-dossie.html"
+              data-source="O Dossiê de Fernando →">
+              <div class="crono-node-top">Ano 1161</div>
+              <div class="crono-node-dot"></div>
+              <div class="crono-node-bottom">Fernando nasce</div>
+            </button>
+            <div class="crono-node-desc" hidden>Natural de Boodale, Solmara. Filho de um homem que lhe ensinou, bêbado, como funciona o poder de dobrar a vontade alheia. Fernando aprende a reconhecer o dom aos dezessete anos. Não o anuncia. Começa a anotar tudo num diário sem título.</div>
+          </div>
+
+          <div class="crono-node-wrap">
+            <button class="crono-node crono-node--major"
+              data-year="Ano 1183"
+              data-title="Primeiros registros documentados de Fernando"
+              data-href="contos/fernando-dossie.html"
+              data-source="O Dossiê de Fernando →">
+              <div class="crono-node-top">Ano 1183</div>
+              <div class="crono-node-dot"></div>
+              <div class="crono-node-bottom">Primeiros registros</div>
+            </button>
+            <div class="crono-node-desc" hidden>Fernando tem 22 anos. Em Vila de Oredos, seis comerciantes assinam contratos contra o próprio interesse após reunião com homem não identificado. Seis famílias arruinadas em dois anos. Suspeito identificado como Fernando A. Solaris. Evidências: circunstanciais. Processo encerrado por insuficiência. É o início de vinte anos de arquivos compilados por Mahin.</div>
+          </div>
+
+          <div class="crono-node-wrap">
+            <button class="crono-node"
+              data-year="Ano 1185"
+              data-title="Incidente em Boodale"
+              data-href="contos/fernando-dossie.html"
+              data-source="O Dossiê de Fernando →">
+              <div class="crono-node-top">Ano 1185</div>
+              <div class="crono-node-dot"></div>
+              <div class="crono-node-bottom">Incidente em Boodale</div>
+            </button>
+            <div class="crono-node-desc" hidden>Proprietário de terras ordena que seus trabalhadores destruam três colheitas e queimem os próprios celeiros. Falece de causas indeterminadas quinze dias depois. Fernando confirmado na área na semana do incidente. Conexão não provada.</div>
+          </div>
+
+          <div class="crono-node-wrap">
+            <button class="crono-node"
+              data-year="Anos 1187–1191"
+              data-title="Serviço anônimo e dois anos sem registros"
+              data-href="contos/fernando-dossie.html"
+              data-source="O Dossiê de Fernando →">
+              <div class="crono-node-top">1187–1191</div>
+              <div class="crono-node-dot"></div>
+              <div class="crono-node-bottom">Serviço anônimo</div>
+            </button>
+            <div class="crono-node-desc" hidden>Fernando serve a um senhor não nomeado. Todos os adversários políticos do empregador morrem de acidentes ou doenças no período. Fernando sai antes das investigações começarem. Entre 1189 e 1191, paradeiro completamente desconhecido. Dois anos em branco no dossiê.</div>
+          </div>
+
+          <div class="crono-node-wrap">
+            <button class="crono-node"
+              data-year="Ano 1192"
+              data-title="Incidente na fronteira leste de Solmara"
+              data-href="contos/fernando-dossie.html"
+              data-source="O Dossiê de Fernando →">
+              <div class="crono-node-top">Ano 1192</div>
+              <div class="crono-node-dot"></div>
+              <div class="crono-node-bottom">Fronteira leste</div>
+            </button>
+            <div class="crono-node-desc" hidden>Um general ordena que suas tropas se desarmem em posição de fronteira. Três mortes civis na semana seguinte. O general sobrevive e afirma não ter memória das ordens que dera. Fernando confirmado na área três dias antes.</div>
+          </div>
+
+          <div class="crono-node-wrap">
+            <button class="crono-node crono-node--major"
+              data-year="Por volta do Ano 1194"
+              data-title="Fernando desaparece. Athos Arcturus nasce."
+              data-href="contos/fernando-dossie.html"
+              data-source="O Dossiê de Fernando →">
+              <div class="crono-node-top">Ano ~1194</div>
+              <div class="crono-node-dot"></div>
+              <div class="crono-node-bottom">Fernando desaparece. Athos nasce.</div>
+            </button>
+            <div class="crono-node-desc" hidden>Última atividade confirmada de Fernando nos registros de Mahin. Busca declarada encerrada. Presumido morto. No diário pessoal, o Ano Quinze marca o encontro com Metria, e o Ano Dezesseis, dois anos sem usar o poder. Um menino nasce. A mãe não sabe o verdadeiro nome do pai.</div>
+          </div>
+
+          <div class="crono-node-wrap">
+            <button class="crono-node"
+              data-year="Ano 1201"
+              data-title="Fernando identificado em Elenwel como Faro"
+              data-href="contos/fernando-dossie.html"
+              data-source="O Dossiê de Fernando →">
+              <div class="crono-node-top">Ano 1201</div>
+              <div class="crono-node-dot"></div>
+              <div class="crono-node-bottom">Fernando como "Faro"</div>
+            </button>
+            <div class="crono-node-desc" hidden>Tentativa de identificação de um vendedor de tecidos no mercado central de Elenwel. Confirmação pendente. No diário, o Ano Vinte e Dois registra um menino de olhos negros roubando maçãs de uma banca — rápido demais para a idade.</div>
+          </div>
+
+          <div class="crono-node-wrap">
+            <button class="crono-node crono-node--major"
+              data-year="Ano 1203"
+              data-title="Fernando preso por Mahin"
+              data-href="contos/fernando-dossie.html"
+              data-source="O Dossiê de Fernando →">
+              <div class="crono-node-top">Ano 1203</div>
+              <div class="crono-node-dot"></div>
+              <div class="crono-node-bottom">Fernando preso</div>
+            </button>
+            <div class="crono-node-desc" hidden>Identidade confirmada pessoalmente. Prisão autorizada. Última entrada do diário: "Alguém me reconheceu hoje. Vi no olhar — aquele segundo de cálculo antes de desviar." Réu condenado por manipulação arcana de terceiros. O dossiê é selado numa caixa de ferro e guardado no castelo de Mahin.</div>
+          </div>
+
+        </div>
+      </div>
+      <div class="crono-panel">
+        <div class="crono-panel-inner">
+          <div class="crono-panel-year"></div>
+          <div class="crono-panel-title"></div>
+          <p class="crono-panel-desc"></p>
+          <a class="crono-panel-source hidden" href="#"></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── A SAGA DE ATHOS ────────────────────────────────────── -->
+    <section class="crono-era-section reveal">
+      <div class="crono-era-header">
+        <span class="crono-era-name">A Saga de Athos — Presente</span>
+      </div>
+      <div class="crono-scroll-wrap">
+        <div class="crono-rail">
+          <div class="crono-rail-line"></div>
+
+          <div class="crono-node-wrap">
+            <button class="crono-node crono-node--major"
+              data-year="Capítulo I"
+              data-title="A Queda do Acampamento"
+              data-href="conto-cap1.html"
+              data-source="Ler capítulo →">
+              <div class="crono-node-top">Capítulo I</div>
+              <div class="crono-node-dot"></div>
+              <div class="crono-node-bottom">A Queda do Acampamento</div>
+            </button>
+            <div class="crono-node-desc" hidden>Athos Arcturus foge pelos becos de Elenwel com uma cesta de maçãs roubadas. Passa pelos guardas do Castelo Uel. Retorna ao acampamento fora das muralhas, onde Dante — líder do grupo — o aguarda. O acampamento esconde mais perigos do que qualquer guarda da cidade.</div>
+          </div>
+
+          <div class="crono-node-wrap">
+            <button class="crono-node crono-node--major"
+              data-year="Capítulo II"
+              data-title="O Bruxo e o Guarda"
+              data-href="#" data-source="">
+              <div class="crono-node-top">Capítulo II</div>
+              <div class="crono-node-dot"></div>
+              <div class="crono-node-bottom">O Bruxo e o Guarda</div>
+            </button>
+            <div class="crono-node-desc" hidden>Uma missão de roubo dentro das muralhas. Athos se vê frente a frente com um guarda que parece conhecer seu nome — e algo de seu passado. A missão é simples. O que acontece não é.</div>
+          </div>
+
+          <div class="crono-node-wrap">
+            <button class="crono-node crono-node--major"
+              data-year="Capítulo III"
+              data-title="No Olho do Furacão"
+              data-href="#" data-source="">
+              <div class="crono-node-top">Capítulo III</div>
+              <div class="crono-node-dot"></div>
+              <div class="crono-node-bottom">No Olho do Furacão</div>
+            </button>
+            <div class="crono-node-desc" hidden>Entre roubos a trens de circo, fugas no deserto e a beira de um penhasco iluminado pela lua, Athos descobre que o amor aparece sem avisar. Eventos convergem em direção à Batalha de Mahin.</div>
+          </div>
+
+          <div class="crono-node-wrap">
+            <button class="crono-node"
+              data-year="Simultâneo ao Capítulo III"
+              data-title="Os Selvagens — visão de fora das muralhas"
+              data-href="contos/os-selvagens.html"
+              data-source="Ler →">
+              <div class="crono-node-top">Simultâneo · Cap. III</div>
+              <div class="crono-node-dot"></div>
+              <div class="crono-node-bottom">Os Selvagens</div>
+            </button>
+            <div class="crono-node-desc" hidden>Sena vai à batalha de Mahin por uma razão pessoal e irreversível. O que encontra não é o que esperava. Os mesmos eventos da Saga, vistos de quem estava do lado de fora.</div>
+          </div>
+
+          <div class="crono-node-wrap">
+            <button class="crono-node"
+              data-year="Após a Saga"
+              data-title="Albert Kust encontra o Dossiê de Fernando"
+              data-href="contos/fernando-dossie.html"
+              data-source="O Dossiê de Fernando →">
+              <div class="crono-node-top">Após a Saga</div>
+              <div class="crono-node-dot"></div>
+              <div class="crono-node-bottom">Kust encontra o Dossiê</div>
+            </button>
+            <div class="crono-node-desc" hidden>Três semanas após a batalha, durante os trabalhos de reconstrução do castelo de Mahin, uma parede cede e revela uma caixa de ferro com lacre de cera negra. Dentro: vinte e dois anos de registros, um diário sem título, e a verdade sobre o pai de Athos. Kust documenta tudo. O filho está vivo. Não sabe se vai ler isso um dia.</div>
+          </div>
+
+        </div>
+      </div>
+      <div class="crono-panel">
+        <div class="crono-panel-inner">
+          <div class="crono-panel-year"></div>
+          <div class="crono-panel-title"></div>
+          <p class="crono-panel-desc"></p>
+          <a class="crono-panel-source hidden" href="#"></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── OUTROS REGISTROS ───────────────────────────────────── -->
+    <section class="crono-era-section reveal">
+      <div class="crono-era-header">
+        <span class="crono-era-name">Outros Registros — Datas Incertas</span>
+      </div>
+      <div class="crono-scroll-wrap">
+        <div class="crono-rail">
+          <div class="crono-rail-line"></div>
+
+          <div class="crono-node-wrap">
+            <button class="crono-node"
+              data-year="Data desconhecida"
+              data-title="O Diário de Galerio encontrado atrás de um tijolo solto"
+              data-href="contos/galerio-diario.html"
+              data-source="Ler →">
+              <div class="crono-node-top">Data desconhecida</div>
+              <div class="crono-node-dot"></div>
+              <div class="crono-node-bottom">O Diário de Galerio</div>
+            </button>
+            <div class="crono-node-desc" hidden>Páginas encontradas dentro de uma parede. Um historiador preso dentro de um círculo de ossos e cera, apaixonado por alguém que talvez só exista no sono. A cera havia durado mais do que o homem.</div>
+          </div>
+
+          <div class="crono-node-wrap">
+            <button class="crono-node"
+              data-year="Inverno — ano não registrado"
+              data-title="O Ataque à Meia Noite"
+              data-href="contos/ataque-meia-noite.html"
+              data-source="Ler →">
+              <div class="crono-node-top">Inverno — incerto</div>
+              <div class="crono-node-dot"></div>
+              <div class="crono-node-bottom">O Ataque à Meia Noite</div>
+            </button>
+            <div class="crono-node-desc" hidden>Álvaro, mago solitário de 48 anos na floresta gelada, recebe visita de estranhos numa noite de inverno. A meia-noite chega depois. O que entrou pela porta não saiu da mesma forma.</div>
+          </div>
+
+          <div class="crono-node-wrap">
+            <button class="crono-node"
+              data-year="Expedição única de Kust"
+              data-title="A Primeira Travessia da Terra das Sombras"
+              data-href="contos/terra-das-sombras.html"
+              data-source="Ler →">
+              <div class="crono-node-top">Expedição única</div>
+              <div class="crono-node-dot"></div>
+              <div class="crono-node-bottom">Travessia da Terra das Sombras</div>
+            </button>
+            <div class="crono-node-desc" hidden>Kust entrou pela floresta do oeste por quatro dias. O diário tem catorze entradas. Ele não voltou a explicar a diferença.</div>
+          </div>
+
+        </div>
+      </div>
+      <div class="crono-panel">
+        <div class="crono-panel-inner">
+          <div class="crono-panel-year"></div>
+          <div class="crono-panel-title"></div>
+          <p class="crono-panel-desc"></p>
+          <a class="crono-panel-source hidden" href="#"></a>
+        </div>
+      </div>
+    </section>
+
+    <p class="crono-nota reveal">
+      Este registro é incompleto por natureza. Há eventos que não deixaram testemunhas, eventos que deixaram testemunhas demais com versões incompatíveis, e ao menos um evento que parece ter ocorrido antes de sua própria causa. Atualizações serão feitas conforme novos documentos forem encontrados.
+      <cite>— A. Kust</cite>
+    </p>
+
+    </div><!-- /scroll-body -->
+    <div class="scroll-roll--bottom"></div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="footer-links">
+      <a href="contos.html">Sagas</a>
+      <a href="personagens.html">Personagens</a>
+      <a href="grimorio.html">Grimório</a>
+      <a href="jornal.html">Jornal</a>
+    </div>
+    <br>
+    <p class="footer-copy">Bardos &amp; Bruxos &middot; Documentado pelo explorador Albert Kust</p>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script>
+    (function () {
+      document.querySelectorAll('.crono-era-section').forEach(function (section) {
+        var nodes  = section.querySelectorAll('.crono-node');
+        var panel  = section.querySelector('.crono-panel');
+        var pYear  = panel.querySelector('.crono-panel-year');
+        var pTitle = panel.querySelector('.crono-panel-title');
+        var pDesc  = panel.querySelector('.crono-panel-desc');
+        var pSrc   = panel.querySelector('.crono-panel-source');
+
+        nodes.forEach(function (node) {
+          node.addEventListener('click', function () {
+            var wrap    = node.closest('.crono-node-wrap');
+            var desc    = wrap.querySelector('.crono-node-desc').textContent.trim();
+            var isActive = node.classList.contains('active');
+
+            nodes.forEach(function (n) { n.classList.remove('active'); });
+
+            if (isActive) {
+              panel.classList.remove('open');
+              return;
+            }
+
+            node.classList.add('active');
+            pYear.textContent  = node.dataset.year;
+            pTitle.textContent = node.dataset.title;
+            pDesc.textContent  = desc;
+
+            var href   = node.dataset.href;
+            var source = node.dataset.source;
+            if (href && href !== '#' && source) {
+              pSrc.href = href;
+              pSrc.textContent = source;
+              pSrc.classList.remove('hidden');
+            } else {
+              pSrc.classList.add('hidden');
+            }
+
+            panel.classList.add('open');
+            setTimeout(function () {
+              panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            }, 80);
+          });
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

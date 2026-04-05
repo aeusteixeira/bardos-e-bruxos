@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lugares — Contos das Três Terras</title>
+  <meta name="description" content="Enciclopédia dos lugares das Três Terras: Elenwel, Boodale, Mahin, Porto Kala e a floresta sem nome.">
+  <meta name="theme-color" content="#2a1208">
+  <meta property="og:type"        content="website">
+  <meta property="og:title"       content="Lugares das Três Terras">
+  <meta property="og:description" content="Elenwel, Boodale, Porto Kala. O mapa e os registros do que cada lugar guarda.">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Cinzel+Decorative:wght@400;700&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    /* ── Layout duas colunas ───────────────────────────────────── */
+    .lugares-wrap {
+      display: grid;
+      grid-template-columns: 240px 1fr;
+      gap: 1.5rem;
+      max-width: 1100px;
+      margin: 1rem auto;
+      padding: 0 1rem;
+      align-items: start;
+    }
+    .lugares-mapa-col {
+      position: sticky;
+      top: 3.2rem;
+    }
+    @media (max-width: 720px) {
+      .lugares-wrap { grid-template-columns: 1fr; }
+      .lugares-mapa-col { position: static; }
+    }
+
+    /* ── Mini mapa ─────────────────────────────────────────────── */
+    .mini-map-wrap {
+      background: var(--parch);
+      border: 1px solid var(--border-mid);
+      border-radius: 3px;
+      overflow: hidden;
+    }
+    .mini-map-title {
+      font-family: var(--font-head);
+      font-size: 0.6rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      padding: 0.4rem 0.75rem 0.3rem;
+      border-bottom: 1px solid var(--border-light);
+    }
+    .mini-map-svg { width: 100%; display: block; }
+    .mini-map-hint {
+      font-family: var(--font-body);
+      font-size: 0.72rem;
+      font-style: italic;
+      color: var(--text-muted);
+      text-align: center;
+      padding: 0.3rem 0.5rem 0.4rem;
+      border-top: 1px solid var(--border-light);
+    }
+
+    /* SVG — classes lm-* isoladas do initMap global */
+    .lm-sea        { fill: #7da9c0; }
+    .lm-land-aur   { fill: #c4aa5a; transition: fill 0.2s; }
+    .lm-land-somb  { fill: #4e6e32; transition: fill 0.2s; }
+    .lm-land-kala  { fill: #b89848; transition: fill 0.2s; }
+    .lm-outline      { fill: none; stroke: #2a1808; stroke-width: 1.4; stroke-linejoin: round; }
+    .lm-outline-kala { fill: none; stroke: #2a1808; stroke-width: 1.2; stroke-linejoin: round; }
+
+    .lm-territory { cursor: pointer; }
+    .lm-territory:hover .lm-land-aur  { fill: #d4ba68; }
+    .lm-territory:hover .lm-land-somb { fill: #5c7e3a; }
+    .lm-territory:hover .lm-land-kala { fill: #caa858; }
+    .lm-territory.ativo .lm-land-aur  { fill: #d4ba68; }
+    .lm-territory.ativo .lm-land-somb { fill: #5c7e3a; }
+    .lm-territory.ativo .lm-land-kala { fill: #caa858; }
+
+    .lm-t-label { font-family: Cinzel, serif; font-size: 9px; fill: #2a1808; font-weight: 600; pointer-events: none; }
+
+    .lm-city { cursor: pointer; }
+    .lm-city text    { font-family: Cinzel, serif; font-size: 9px; fill: #1e0c02; pointer-events: none; transition: fill 0.15s; }
+    .lm-city:hover text { fill: #9a2e10; }
+    .lm-city circle  { transition: r 0.15s; }
+
+    .lm-tree { fill: #3a5820; opacity: 0.65; }
+
+    .lm-floresta { cursor: pointer; }
+    .lm-floresta circle { fill: none; stroke: #2a1808; stroke-width: 0.9; stroke-dasharray: 2,1.5; transition: stroke 0.15s; }
+    .lm-floresta text   { font-family: Cinzel, serif; font-size: 7.5px; fill: #2a1808; font-style: italic; pointer-events: none; transition: fill 0.15s; }
+    .lm-floresta:hover circle { stroke: #9a2e10; }
+    .lm-floresta:hover text   { fill: #9a2e10; }
+
+    /* ── Navegação lateral ─────────────────────────────────────── */
+    .mini-nav {
+      margin-top: 1rem;
+      background: var(--parch);
+      border: 1px solid var(--border-mid);
+      border-radius: 3px;
+      padding: 0.4rem 0 0.5rem;
+    }
+    .mini-nav-section {
+      font-family: var(--font-head);
+      font-size: 0.6rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      padding: 0.5rem 0.8rem 0.2rem;
+    }
+    .mini-nav ul { margin: 0; padding: 0; list-style: none; }
+    .mini-nav li a {
+      display: block;
+      font-family: var(--font-body);
+      font-size: 0.82rem;
+      color: var(--ink);
+      padding: 0.22rem 0.8rem 0.22rem 1.2rem;
+      text-decoration: none;
+      border-left: 2px solid transparent;
+      transition: border-color 0.2s, color 0.2s;
+    }
+    .mini-nav li a:hover { color: var(--red); border-left-color: var(--red); }
+    .mini-nav hr { border: none; border-top: 1px solid var(--border-light); margin: 0.4rem 0.8rem; }
+
+    /* ── Cards de lugar ────────────────────────────────────────── */
+    .territorio-section { scroll-margin-top: 4rem; }
+
+    .lugar-card {
+      border: 1px solid var(--border-mid);
+      border-radius: 3px;
+      padding: 1rem 1.1rem;
+      background: rgba(245,232,192,0.35);
+      margin-bottom: 1rem;
+      scroll-margin-top: 4.5rem;
+      transition: border-color 0.2s, background 0.2s;
+    }
+    .lugar-card:last-child { margin-bottom: 0; }
+    .lugar-card:hover { border-color: rgba(196,144,32,0.5); background: rgba(245,232,192,0.55); }
+    .lugar-card.lugar-flash { animation: lugar-flash 1.3s ease; }
+    @keyframes lugar-flash {
+      0%   { box-shadow: 0 0 0 0   rgba(196,144,32,0.7); }
+      35%  { box-shadow: 0 0 0 8px rgba(196,144,32,0.3); }
+      100% { box-shadow: 0 0 0 0   rgba(196,144,32,0); }
+    }
+
+    .lugar-card-head {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      margin-bottom: 0.5rem;
+    }
+    .lugar-tipo {
+      font-family: var(--font-head);
+      font-size: 0.58rem;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      border: 1px solid var(--border-mid);
+      padding: 0.06rem 0.4rem;
+      border-radius: 2px;
+    }
+    .lugar-pin {
+      margin-left: auto;
+      font-family: var(--font-head);
+      font-size: 0.57rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--gold);
+      cursor: pointer;
+      opacity: 0.7;
+      user-select: none;
+      transition: opacity 0.2s;
+    }
+    .lugar-pin:hover { opacity: 1; }
+
+    .lugar-nome {
+      font-family: var(--font-head);
+      font-size: 1rem;
+      color: var(--ink);
+      margin: 0 0 0.55rem;
+    }
+    .lugar-desc {
+      font-family: var(--font-body);
+      font-size: 0.87rem;
+      color: var(--text-muted);
+      line-height: 1.75;
+      margin: 0 0 0.75rem;
+    }
+    .lugar-refs { border-top: 1px solid var(--border-light); padding-top: 0.5rem; }
+    .lugar-refs-titulo {
+      font-family: var(--font-head);
+      font-size: 0.57rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 0.3rem;
+    }
+    .lugar-refs ul  { margin: 0; padding: 0; list-style: none; }
+    .lugar-refs li  { font-family: var(--font-body); font-size: 0.83rem; line-height: 1.65; }
+    .lugar-refs a   { color: var(--red); text-decoration: none; }
+    .lugar-refs a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="header-corners"></div>
+    <div class="header-corners-bottom"></div>
+    <div class="site-title">Bardos & Bruxos</div>
+    <div class="header-divider"><span>✦</span></div>
+    <div class="site-tagline">Uma terra antiga · Velhos encantamentos · Seres místicos</div>
+  </header>
+
+  <nav class="site-nav">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-link">Início</a>
+      <a href="contos.html" class="nav-link">Sagas &amp; Contos</a>
+      <a href="personagens.html" class="nav-link">Personagens</a>
+      <a href="grimorio.html" class="nav-link">Grimório</a>
+      <a href="jornal.html" class="nav-link">Jornal</a>
+      <a href="cronologia.html" class="nav-link">Cronologia</a>
+      <a href="lugares.html" class="nav-link active">Lugares</a>
+      <a href="taverna.html" class="nav-link">Taverna</a>
+      <a href="correspondencias.html" class="nav-link">Correspondências</a>
+      <a href="bestiario.html" class="nav-link">Bestiário</a>
+      <a href="magias.html" class="nav-link">Magias</a>
+      <a href="oraculo.html" class="nav-link">Oráculo</a>
+      <a href="diario.html" class="nav-link">Diário</a>
+      <a href="biblioteca.html" class="nav-link">Biblioteca</a>
+      <a href="reliquias.html" class="nav-link">Relíquias</a>
+      <a href="faccoes.html" class="nav-link">Facções</a>
+      <a href="procurado.html" class="nav-link">Procurado</a>
+      <a href="sobre.html" class="nav-link">Sobre</a>
+    </div>
+  </nav>
+
+  <div class="page-wrap">
+    <div class="lugares-wrap">
+
+      <!-- ══ COLUNA ESQUERDA — mapa fixo ══════════════════════════ -->
+      <div class="lugares-mapa-col">
+
+        <div class="mini-map-wrap">
+          <div class="mini-map-title">Mapa das Três Terras</div>
+
+          <!--
+            SVG próprio desta página.
+            NÃO usa .territory nem .city-dot para não conflitar com initMap.
+            Todas as classes são prefixadas lm- (lugares-map).
+          -->
+          <svg class="mini-map-svg" viewBox="0 0 600 400" xmlns="http://www.w3.org/2000/svg">
+
+            <rect width="600" height="400" class="lm-sea"/>
+
+            <!-- AURILÂNDIA -->
+            <g class="lm-territory" id="lm-aur" data-section="secao-aurilandia">
+              <path class="lm-land-aur"
+                d="M270,45 L278,33 L290,25 L306,18 L323,15 L340,14 L357,15 L371,13 L385,18 L399,26
+                   L411,37 L421,50 L429,64 L435,80 L439,97 L440,114 L437,130 L442,142 L444,157
+                   L441,170 L435,182 L426,194 L414,202 L399,207 L383,206 L367,207 L354,212 L339,209
+                   L325,202 L313,194 L303,184 L293,174 L284,162 L278,150 L272,137 L266,122 L262,106
+                   L260,90 L262,74 L266,60 L270,45Z"/>
+              <path class="lm-outline"
+                d="M270,45 L278,33 L290,25 L306,18 L323,15 L340,14 L357,15 L371,13 L385,18 L399,26
+                   L411,37 L421,50 L429,64 L435,80 L439,97 L440,114 L437,130 L442,142 L444,157
+                   L441,170 L435,182 L426,194 L414,202 L399,207 L383,206 L367,207 L354,212 L339,209
+                   L325,202 L313,194 L303,184 L293,174 L284,162 L278,150 L272,137 L266,122 L262,106
+                   L260,90 L262,74 L266,60 L270,45Z"/>
+              <!-- Montanhas NE -->
+              <path class="lm-outline" d="M393,45 L401,57 L385,57Z"/>
+              <path fill="rgba(255,250,230,0.4)" d="M393,45 L398,52 L393,50 L388,52Z"/>
+              <path class="lm-outline" d="M410,55 L418,66 L402,66Z"/>
+              <path class="lm-outline" d="M377,52 L385,62 L369,62Z"/>
+              <!-- Estrada -->
+              <path fill="none" stroke="#6a4820" stroke-width="0.9" stroke-dasharray="3,3" opacity="0.5"
+                d="M360,110 Q340,138 305,167"/>
+              <!-- Elenwel -->
+              <g class="lm-city" id="lm-elenwel" data-lugar="lugar-elenwel">
+                <circle cx="360" cy="106" r="4.5" fill="#c49020" stroke="#2a1808" stroke-width="0.8" opacity="0.9"/>
+                <text x="369" y="104">Elenwel</text>
+                <rect x="352" y="97" width="72" height="16" fill="transparent"/>
+              </g>
+              <!-- Ellith -->
+              <g class="lm-city" id="lm-ellith" data-lugar="lugar-ellith">
+                <circle cx="304" cy="168" r="3.2" fill="#9a8020" stroke="#2a1808" stroke-width="0.7" opacity="0.85"/>
+                <text x="311" y="166" font-size="8">Ellith</text>
+                <rect x="297" y="161" width="50" height="13" fill="transparent"/>
+              </g>
+              <text x="348" y="72" class="lm-t-label" text-anchor="middle">Solmara</text>
+            </g>
+
+            <!-- TERRA DAS SOMBRAS -->
+            <g class="lm-territory" id="lm-somb" data-section="secao-sombras">
+              <path class="lm-land-somb"
+                d="M42,165 L50,152 L62,140 L76,130 L92,122 L110,118 L128,120 L145,118 L160,120
+                   L174,128 L186,138 L195,150 L202,164 L207,180 L210,197 L212,215 L212,233 L211,251
+                   L208,268 L203,284 L196,299 L187,312 L175,323 L162,332 L148,339 L133,343 L118,341
+                   L103,336 L89,328 L76,318 L64,305 L54,291 L46,276 L40,260 L38,244 L38,228 L40,212
+                   L42,195 L42,178 L42,165Z"/>
+              <path class="lm-outline"
+                d="M42,165 L50,152 L62,140 L76,130 L92,122 L110,118 L128,120 L145,118 L160,120
+                   L174,128 L186,138 L195,150 L202,164 L207,180 L210,197 L212,215 L212,233 L211,251
+                   L208,268 L203,284 L196,299 L187,312 L175,323 L162,332 L148,339 L133,343 L118,341
+                   L103,336 L89,328 L76,318 L64,305 L54,291 L46,276 L40,260 L38,244 L38,228 L40,212
+                   L42,195 L42,178 L42,165Z"/>
+              <!-- Árvores representativas -->
+              <ellipse cx="72"  cy="185" rx="7" ry="9" class="lm-tree"/>
+              <ellipse cx="85"  cy="179" rx="6" ry="8" class="lm-tree"/>
+              <ellipse cx="65"  cy="200" rx="7" ry="9" class="lm-tree"/>
+              <ellipse cx="80"  cy="196" rx="6" ry="8" class="lm-tree"/>
+              <ellipse cx="95"  cy="203" rx="6" ry="8" class="lm-tree"/>
+              <ellipse cx="72"  cy="215" rx="7" ry="9" class="lm-tree"/>
+              <ellipse cx="88"  cy="210" rx="6" ry="8" class="lm-tree"/>
+              <ellipse cx="75"  cy="232" rx="7" ry="9" class="lm-tree"/>
+              <ellipse cx="92"  cy="228" rx="6" ry="8" class="lm-tree"/>
+              <!-- Rio -->
+              <path fill="none" stroke="#4a6a88" stroke-width="1.2" opacity="0.5"
+                d="M155,126 C152,152 148,178 145,204 C142,230 140,256 138,278"/>
+              <!-- Boodale -->
+              <g class="lm-city" id="lm-boodale" data-lugar="lugar-boodale">
+                <circle cx="148" cy="235" r="3.8" fill="#9a8020" stroke="#2a1808" stroke-width="0.7" opacity="0.85"/>
+                <text x="156" y="233">Boodale</text>
+                <rect x="141" y="227" width="68" height="14" fill="transparent"/>
+              </g>
+              <!-- Floresta sem nome -->
+              <g class="lm-floresta" id="lm-floresta" data-lugar="lugar-floresta">
+                <circle cx="80" cy="290" r="6"/>
+                <text x="90" y="294">Floresta sem Nome</text>
+                <rect x="72" y="282" width="112" height="16" fill="transparent"/>
+              </g>
+              <text x="118" y="172" class="lm-t-label" text-anchor="middle" font-size="8">Terra das</text>
+              <text x="118" y="183" class="lm-t-label" text-anchor="middle" font-size="8">Sombras</text>
+            </g>
+
+            <!-- ILHAS DE KALA -->
+            <g class="lm-territory" id="lm-kala" data-section="secao-kala">
+              <path class="lm-land-kala"
+                d="M388,272 L396,258 L408,249 L422,244 L438,242 L455,242 L470,246 L483,254 L494,265
+                   L503,278 L509,294 L512,310 L511,326 L507,341 L499,353 L488,362 L476,369 L463,373
+                   L450,373 L437,370 L425,363 L415,353 L408,341 L403,328 L399,314 L394,300 L390,286
+                   L388,272Z"/>
+              <path class="lm-outline-kala"
+                d="M388,272 L396,258 L408,249 L422,244 L438,242 L455,242 L470,246 L483,254 L494,265
+                   L503,278 L509,294 L512,310 L511,326 L507,341 L499,353 L488,362 L476,369 L463,373
+                   L450,373 L437,370 L425,363 L415,353 L408,341 L403,328 L399,314 L394,300 L390,286
+                   L388,272Z"/>
+              <path class="lm-land-kala"
+                d="M473,360 L480,350 L491,346 L503,348 L511,357 L515,369 L511,380 L503,387 L493,390
+                   L483,388 L475,381 L471,371 L473,360Z"/>
+              <path class="lm-outline-kala"
+                d="M473,360 L480,350 L491,346 L503,348 L511,357 L515,369 L511,380 L503,387 L493,390
+                   L483,388 L475,381 L471,371 L473,360Z"/>
+              <ellipse cx="400" cy="248" rx="9" ry="5.5" fill="#b89848" stroke="#2a1808" stroke-width="0.9" transform="rotate(-12,400,248)"/>
+              <ellipse cx="542" cy="335" rx="7" ry="4.5" fill="#b89848" stroke="#2a1808" stroke-width="0.8" transform="rotate(18,542,335)"/>
+              <!-- Porto Kala -->
+              <g class="lm-city" id="lm-porto-kala" data-lugar="lugar-porto-kala">
+                <circle cx="455" cy="312" r="3.8" fill="#9a8020" stroke="#2a1808" stroke-width="0.7" opacity="0.85"/>
+                <text x="463" y="310">Porto Kala</text>
+                <rect x="447" y="304" width="74" height="14" fill="transparent"/>
+              </g>
+              <text x="450" y="276" class="lm-t-label" text-anchor="middle" font-size="8">Ilhas de Kala</text>
+            </g>
+
+            <!-- Rotas marítimas -->
+            <path fill="none" stroke="#2a4868" stroke-width="1" stroke-dasharray="4,5" opacity="0.3"
+              d="M295,202 Q342,255 388,268"/>
+            <path fill="none" stroke="#2a4868" stroke-width="0.9" stroke-dasharray="3,5" opacity="0.25"
+              d="M212,215 Q285,242 388,268"/>
+
+            <!-- Norte -->
+            <g transform="translate(572,22)">
+              <line x1="0" y1="-11" x2="0" y2="0" stroke="#c49020" stroke-width="1.5"/>
+              <polygon points="0,-12 2.2,-5 0,-3 -2.2,-5" fill="#c49020"/>
+              <text x="0" y="9" text-anchor="middle" fill="#c49020" font-size="8" font-family="Cinzel" font-weight="700">N</text>
+            </g>
+
+          </svg>
+          <div class="mini-map-hint">Clique num território ou cidade</div>
+        </div>
+
+        <!-- Navegação rápida -->
+        <nav class="mini-nav">
+          <div class="mini-nav-section">Solmara</div>
+          <ul>
+            <li><a href="#lugar-elenwel">Elenwel</a></li>
+            <li><a href="#lugar-ellith">Ellith</a></li>
+            <li><a href="#lugar-mahin">Castelo de Mahin</a></li>
+          </ul>
+          <hr>
+          <div class="mini-nav-section">Terra das Sombras</div>
+          <ul>
+            <li><a href="#lugar-boodale">Boodale</a></li>
+            <li><a href="#lugar-floresta">Floresta sem Nome</a></li>
+          </ul>
+          <hr>
+          <div class="mini-nav-section">Ilhas de Kala</div>
+          <ul>
+            <li><a href="#lugar-porto-kala">Porto Kala</a></li>
+            <li><a href="#lugar-castelo-athelwolf">Castelo Athelwolf</a></li>
+          </ul>
+          <hr>
+          <ul>
+            <li><a href="index.html" style="color:var(--text-muted);">↗ Ver mapa completo</a></li>
+          </ul>
+        </nav>
+
+      </div>
+
+      <!-- ══ COLUNA DIREITA — enciclopédia ════════════════════════ -->
+      <div class="lugares-enc">
+
+        <!-- AURILÂNDIA -->
+        <div class="territorio-section box reveal" id="secao-aurilandia">
+          <div class="box-header"><span class="box-title">Solmara</span></div>
+          <div class="box-body">
+            <p style="font-style:italic;color:var(--text-muted);font-size:0.87rem;margin-bottom:1.2rem;border-left:2px solid var(--gold);padding-left:0.75rem;line-height:1.75;">
+              Centro-leste das Três Terras. Cidades muradas, mercados permanentes e uma burocracia que existe há gerações. O arcano é formalmente proibido dentro das muralhas — o que não impede que aconteça com regularidade.
+            </p>
+
+            <div class="lugar-card" id="lugar-elenwel">
+              <div class="lugar-card-head">
+                <span class="lugar-tipo">Capital</span>
+                <span class="lugar-pin" data-lm="lm-elenwel">● ver no mapa</span>
+              </div>
+              <h3 class="lugar-nome">Elenwel</h3>
+              <p class="lugar-desc">A maior cidade de Solmara. Muralha alta com quatro portões, cada um guardado pelo seu castelo de pedra: Castelo Uel (norte), Castelo Dorn (sul), Castelo Arren (leste), Castelo Veth (oeste). Dezessete becos. Um mercado permanente no distrito central que funciona mesmo nos dias de chuva. Guardas de latão que fingem não ver o que acontece às margens — por educação ou por suborno, depende da margem.<br><br>É a cidade onde Athos Arcturus opera. Onde Fernando viveu como vendedor de tecidos por dois anos, sob o nome Faro. Onde a Guilda dos Alquimistas responde consultas em média após quatorze meses.</p>
+              <div class="lugar-refs">
+                <div class="lugar-refs-titulo">Aparece em</div>
+                <ul>
+                  <li><a href="contos/athos-queda-do-acampamento.html">Cap. I — A Queda do Acampamento</a></li>
+                  <li><a href="contos/athos-bruxo-e-o-guarda.html">Cap. II — O Bruxo e o Guarda</a></li>
+                  <li><a href="contos/fernando-dossie.html">O Dossiê de Fernando Arcturus Solaris</a></li>
+                  <li><a href="jornal/visao-noturna.html">Jornal: Mulher e o Dom Caduco</a></li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="lugar-card" id="lugar-ellith">
+              <div class="lugar-card-head">
+                <span class="lugar-tipo">Cidade</span>
+                <span class="lugar-pin" data-lm="lm-ellith">● ver no mapa</span>
+              </div>
+              <h3 class="lugar-nome">Ellith</h3>
+              <p class="lugar-desc">Cidade administrativa ao sul de Solmara, menor que Elenwel mas com peso político. Sede de um tribunal que foi dissolvido por votação num único dia — os conselheiros votaram contra o próprio interesse e nenhum conseguiu explicar por quê. O escriba anotou os silêncios. A esposa de um dos conselheiros ainda não dorme bem.<br><br>Pelo menos três depoimentos colhidos por Albert Kust em Ellith mencionam um homem de olhos muito escuros que "não piscava na frequência certa".</p>
+              <div class="lugar-refs">
+                <div class="lugar-refs-titulo">Aparece em</div>
+                <ul>
+                  <li><a href="contos/fernando-dossie.html">O Dossiê de Fernando Arcturus Solaris</a></li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="lugar-card" id="lugar-mahin">
+              <div class="lugar-card-head">
+                <span class="lugar-tipo">Castelo · Sede de Poder</span>
+              </div>
+              <h3 class="lugar-nome">Castelo de Mahin</h3>
+              <p class="lugar-desc">O castelo que governa Solmara. A cidade de Mahin existe antes de qualquer memória viva: foi sob o Protetor Adohorn que Magno foi condenado à morte e a Lei Magno foi decretada. O atual governante carrega o mesmo nome — Mahin — o que é ou coincidência ou o tipo de continuidade que prefere não ser nomeada.<br><br>É aqui que Fernando foi julgado e sentenciado. Foi nos escombros do castelo, três semanas após a Batalha de Mahin, que Albert Kust encontrou a caixa de ferro com o dossiê. A biblioteca arcana de Mahin é a mais extensa de Solmara.</p>
+              <div class="lugar-refs">
+                <div class="lugar-refs-titulo">Aparece em</div>
+                <ul>
+                  <li><a href="contos/athos-olho-do-furacao.html">Cap. III — No Olho do Furacão</a></li>
+                  <li><a href="contos/fernando-dossie.html">O Dossiê de Fernando Arcturus Solaris</a></li>
+                  <li><a href="contos/kala-origem.html">A Origem das Ilhas de Kala</a></li>
+                  <li><a href="contos/os-selvagens.html">Os Selvagens</a></li>
+                </ul>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- TERRA DAS SOMBRAS -->
+        <div class="territorio-section box reveal" id="secao-sombras">
+          <div class="box-header"><span class="box-title">Terra das Sombras</span></div>
+          <div class="box-body">
+            <p style="font-style:italic;color:var(--text-muted);font-size:0.87rem;margin-bottom:1.2rem;border-left:2px solid var(--gold);padding-left:0.75rem;line-height:1.75;">
+              Oeste das Três Terras. Florestas densas, aldeias antigas, um rio sem nome que corre pelo vale central. O arcano aqui não é proibido — simplesmente não é nomeado, que é uma forma diferente de conviver com ele.
+            </p>
+
+            <div class="lugar-card" id="lugar-boodale">
+              <div class="lugar-card-head">
+                <span class="lugar-tipo">Cidade</span>
+                <span class="lugar-pin" data-lm="lm-boodale">● ver no mapa</span>
+              </div>
+              <h3 class="lugar-nome">Boodale</h3>
+              <p class="lugar-desc">Cidade no interior da Terra das Sombras. Natural de Boodale: Fernando Arcturus Solaris, que passou dois anos ali fingindo ser apenas um homem que viajava a trabalho. E Athos Arcturus, que cresceu sem saber o nome verdadeiro do pai.<br><br>Boodale fica "bem longe" de Elenwel — distância suficiente para que um guarda da muralha questione como alguém teria chegado sem cavalo. A estrada que sai de Boodale desce em direção ao sul da Terra das Sombras.</p>
+              <div class="lugar-refs">
+                <div class="lugar-refs-titulo">Aparece em</div>
+                <ul>
+                  <li><a href="contos/athos-queda-do-acampamento.html">Cap. I — A Queda do Acampamento</a></li>
+                  <li><a href="contos/fernando-dossie.html">O Dossiê de Fernando Arcturus Solaris</a></li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="lugar-card" id="lugar-floresta">
+              <div class="lugar-card-head">
+                <span class="lugar-tipo">Região · Sem Nome Oficial</span>
+                <span class="lugar-pin" data-lm="lm-floresta">● ver no mapa</span>
+              </div>
+              <h3 class="lugar-nome">A Floresta sem Nome</h3>
+              <p class="lugar-desc">A floresta no interior da Terra das Sombras que ninguém nomeia. Três caçadores experientes entraram e não saíram. Apenas seus chapéus foram encontrados, dispostos em círculo perfeito.<br><br>Albert Kust entrou pela floresta por quatro dias. O diário tem catorze entradas. Ele não voltou a explicar a diferença. A expedição é a única registrada por alguém que foi e voltou.</p>
+              <div class="lugar-refs">
+                <div class="lugar-refs-titulo">Aparece em</div>
+                <ul>
+                  <li><a href="contos/terra-das-sombras.html">A Primeira Travessia da Terra das Sombras</a></li>
+                  <li><a href="jornal/cacadores-floresta.html">Jornal: Caçadores desaparecem na floresta</a></li>
+                </ul>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- ILHAS DE KALA -->
+        <div class="territorio-section box reveal" id="secao-kala">
+          <div class="box-header"><span class="box-title">Ilhas de Kala</span></div>
+          <div class="box-body">
+            <p style="font-style:italic;color:var(--text-muted);font-size:0.87rem;margin-bottom:1.2rem;border-left:2px solid var(--gold);padding-left:0.75rem;line-height:1.75;">
+              Arquipélago ao sul. Seis ilhas ligadas por pontes de pedra erguidas há mais de um século por um único homem. O único lugar nas Três Terras onde a magia é ensinada abertamente.
+            </p>
+
+            <div class="lugar-card" id="lugar-porto-kala">
+              <div class="lugar-card-head">
+                <span class="lugar-tipo">Porto · Cidade</span>
+                <span class="lugar-pin" data-lm="lm-porto-kala">● ver no mapa</span>
+              </div>
+              <h3 class="lugar-nome">Porto Kala</h3>
+              <p class="lugar-desc">A principal cidade portuária do arquipélago. Pescadores que desconfiam de forasteiros — não por hostilidade, mas por experiência acumulada. O Navio Fantasma é avistado ao largo em noites sem lua, sempre navegando em direção ao horizonte que não existe nos mapas. A maioria dos pescadores já não reporta os avistamentos — não porque duvidaram do que viram, mas porque ninguém veio fazer nada a respeito.</p>
+              <div class="lugar-refs">
+                <div class="lugar-refs-titulo">Aparece em</div>
+                <ul>
+                  <li><a href="jornal/navio-fantasma.html">Jornal: O Navio Fantasma dos Piratas Amaldiçoados</a></li>
+                  <li><a href="jornal/marinheiro-narval.html">Jornal: Marinheiro apaixonado por baleia narval</a></li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="lugar-card" id="lugar-castelo-athelwolf">
+              <div class="lugar-card-head">
+                <span class="lugar-tipo">Castelo · Centro Arcano</span>
+              </div>
+              <h3 class="lugar-nome">Castelo Athelwolf</h3>
+              <p class="lugar-desc">O castelo central das seis ilhas, erguido das pedras nuas pelo bruxo Magno ao longo de cento e vinte e dois anos. Sede do único lugar nas Três Terras onde a magia é ensinada sem restrições.<br><br>Os outros cinco castelos: Alfred (com sua biblioteca), Corvo (o mais sombrio, na ilha que resistiu à transmutação por sete anos), Lilō (na ilha que se ergueu com facilidade desconcertante), Gueda (o menor, com ponte para o continente) e um quinto sem nome fixo nos registros. Cerca de oitocentos bruxos residem atualmente nas ilhas.</p>
+              <div class="lugar-refs">
+                <div class="lugar-refs-titulo">Aparece em</div>
+                <ul>
+                  <li><a href="contos/kala-origem.html">A Origem das Ilhas de Kala</a></li>
+                  <li><a href="cronologia.html">Cronologia das Três Terras</a></li>
+                </ul>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+      </div><!-- /lugares-enc -->
+
+    </div><!-- /lugares-wrap -->
+  </div>
+
+  <footer class="site-footer">
+    <div class="footer-links">
+      <a href="contos.html">Sagas</a>
+      <a href="personagens.html">Personagens</a>
+      <a href="grimorio.html">Grimório</a>
+      <a href="jornal.html">Jornal</a>
+    </div>
+    <br>
+    <p class="footer-copy">Contos das Três Terras &middot; Documentado pelo explorador Albert Kust</p>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script>
+    // Clique em território → scroll para seção
+    document.querySelectorAll('.lm-territory').forEach(t => {
+      t.addEventListener('click', () => {
+        const el = document.getElementById(t.dataset.section);
+        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+    });
+
+    // Clique em cidade/floresta → flash no card
+    function flashCard(id) {
+      const el = id && document.getElementById(id);
+      if (!el) return;
+      el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      el.classList.remove('lugar-flash');
+      void el.offsetWidth; // reflow
+      el.classList.add('lugar-flash');
+      setTimeout(() => el.classList.remove('lugar-flash'), 1400);
+    }
+
+    document.querySelectorAll('.lm-city, .lm-floresta').forEach(c => {
+      c.addEventListener('click', e => {
+        e.stopPropagation();
+        flashCard(c.dataset.lugar);
+      });
+    });
+
+    // "● ver no mapa" → pisca o marcador no SVG + sobe até o mapa
+    document.querySelectorAll('.lugar-pin').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const el  = document.getElementById(btn.dataset.lm);
+        const map = document.querySelector('.mini-map-wrap');
+        if (map) map.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        if (el) {
+          el.style.filter = 'brightness(2.5) saturate(1.5)';
+          setTimeout(() => el.style.filter = '', 900);
+        }
+      });
+    });
+  </script>
+</body>
+</html>
